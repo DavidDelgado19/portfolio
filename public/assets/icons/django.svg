@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1080" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 5.2.4</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 540 540)" id="839d5b7e-8059-4c3c-9c24-cd8d52894e08"  >
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1; visibility: hidden;" vector-effect="non-scaling-stroke"  x="-540" y="-540" rx="0" ry="0" width="1080" height="1080" />
+</g>
+<g transform="matrix(1 0 0 1 540 540)" id="36784afb-4a7f-4e81-8011-ac964444ae2d"  >
+</g>
+<g transform="matrix(8.44 0 0 8.44 540 540)"  >
+<g style=""   >
+		<g transform="matrix(1 0 0 1 -16.65 -14.13)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: #156741; fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-47.35, -49.87)" d="M 59.448 0 L 80.378 0 L 80.378 96.88 C 69.641 98.92 61.757999999999996 99.735 53.197 99.735 C 27.646000000000004 99.734 14.327000000000005 88.184 14.327000000000005 66.03 C 14.327000000000005 44.692 28.462000000000003 30.83 50.342000000000006 30.83 C 53.74000000000001 30.83 56.322 31.101999999999997 59.44800000000001 31.916999999999998 z M 59.448 48.765 C 57.002 47.95 54.963 47.679 52.381 47.679 C 41.781 47.679 35.664 54.202 35.664 65.618 C 35.664 76.76299999999999 41.509 82.878 52.246 82.878 C 54.555 82.878 56.458 82.742 59.448 82.336 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 28.95 0.06)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: #156741; fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-92.95, -64.06)" d="M 113.672 32.321 L 113.672 80.84 C 113.672 97.557 112.448 105.575 108.779 112.506 C 105.381 119.167 100.896 123.379 91.655 128 L 72.22 118.759 C 81.462 114.409 85.946 110.606 88.8 104.759 C 91.78999999999999 98.78 92.743 91.849 92.743 73.637 L 92.743 32.321 z M 92.742 0.111 L 113.672 0.111 L 113.672 21.585 L 92.74199999999999 21.585 z" stroke-linecap="round" />
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+[
+    {
+        "title": "🧑‍⚕️ Upload & Patient Registration",
+        "description": [
+            "Easily upload DICOM files and register patient information through a structured form with validation and search capabilities.",
+            "The patient is later displayed in the doctor's patient list, allowing for quick access to their data."
+        ],
+        "preview": "/assets/videos/timeline/01_CalciVision_Timeline.mp4",
+        "topics": [
+            "DICOM upload",
+            "Structured patient form",
+            "DICOM to frames"
+        ]
+    },
+    {
+        "title": "🤖 Automatic Detection and Calcification",
+        "description": [
+            "Leverage deep learning to automatically identify the aortic valve and classify calcified areas in the image.",
+            "The results are overlaid directly on the image, and allow adjustments to the detection area."
+        ],
+        "preview": "/assets/videos/timeline/02_CalciVision_Timeline.mp4",
+        "topics": [
+            "Yolov8",
+            "Keras",
+            "Real-time inference",
+            "Adjustable results"
+        ]
+    },
+    {
+        "title": "✍️ Manual Annotation",
+        "description": [
+            "Manually draw and classify the aortic valve and calcified areas using a simple interface.",
+            "Full control over the frame image and annotation area, with zoom, pan and resize capabilities."
+        ],
+        "preview": "/assets/videos/timeline/03_CalciVision_Timeline.mp4",
+        "topics": [
+            "Manual annotation",
+            "Frame manipulation",
+            "Zoom/Pan"
+        ]
+    },
+    {
+        "title": "🎞️ Batch Processing",
+        "description": [
+            "Process entire sequences of DICOM frames automatically and track progress with a responsive batch analysis interface.",
+            "As a result, both identification and classification are calculated for the whole echocardiogram sequence."
+        ],
+        "preview": "/assets/videos/timeline/04_CalciVision_Timeline.mp4",
+        "topics": [
+            "Progress tracking",
+            "Assynchronous processing",
+            "WebSockets"
+        ]
+    },
+    {
+        "title": "📝 Report Generation",
+        "description": [
+            "Automatically generate full reports based on previous steps, including patient data, images, and analysis results.",
+            "The report is stored in the database and can be downloaded as a PDF file."
+        ],
+        "preview": "/assets/videos/timeline/05_CalciVision_Timeline.mp4",
+        "topics": [
+            "AI generated reports",
+            "PDF generation"
+        ]
+    }
+]

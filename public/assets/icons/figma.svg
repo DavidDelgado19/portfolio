@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1080" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 5.2.4</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 540 540)" id="2c4594b4-176b-4454-b134-6c1d161b301f"  >
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1; visibility: hidden;" vector-effect="non-scaling-stroke"  x="-540" y="-540" rx="0" ry="0" width="1080" height="1080" />
+</g>
+<g transform="matrix(1 0 0 1 540 540)" id="c1ef9680-28c9-4d4e-9968-8707f607ada3"  >
+</g>
+<g transform="matrix(8.44 0 0 8.44 540 540)"  >
+<g style=""   >
+		<g transform="matrix(1 0 0 1 -18.5 43.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(10,207,131); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-45.5, -107.5)" d="M 45.5 129 C 57.4 129 67 119.4 67 107.5 L 67 86 L 45.5 86 C 33.6 86 24 95.6 24 107.5 C 24 119.4 33.6 129 45.5 129 z M 45.5 129" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -18.5 0.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(162,89,255); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-45.5, -64.5)" d="M 24 64.5 C 24 52.6 33.6 43 45.5 43 L 67 43 L 67 86 L 45.5 86 C 33.6 86 24 76.4 24 64.5 z M 24 64.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -18.5 -42.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(242,78,30); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-45.5, -21.5)" d="M 24 21.5 C 24 9.6 33.6 0 45.5 0 L 67 0 L 67 43 L 45.5 43 C 33.6 43 24 33.4 24 21.5 z M 24 21.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 24.5 -42.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,114,98); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-88.5, -21.5)" d="M 67 0 L 88.5 0 C 100.4 0 110 9.6 110 21.5 C 110 33.4 100.4 43 88.5 43 L 67 43 z M 67 0" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 24.5 0.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(26,188,254); fill-rule: nonzero; opacity: 1;" vector-effect="non-scaling-stroke"  transform=" translate(-88.5, -64.5)" d="M 110 64.5 C 110 76.4 100.4 86 88.5 86 C 76.6 86 67 76.4 67 64.5 C 67 52.599999999999994 76.6 43 88.5 43 C 100.4 43 110 52.6 110 64.5 z M 110 64.5" stroke-linecap="round" />
+</g>
+</g>
+</g>
+</svg>

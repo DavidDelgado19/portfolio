@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "title": "CalciVision 🫀",
+        "description": [
+            "CalciVision is a clinical web platform that detects and classifies aortic valve calcifications from echocardiograms or MRIs. It combines automatic AI analysis with manual annotation tools, helping cardiologists make faster, more accurate assessments.",
+            "The backend handles asynchronous DICOM processing using Django, Celery, and Redis, while the React frontend delivers real-time progress and a smooth clinical UI."
+        ],
+        "image": "/assets/images/calcivision/homepage.png",
+        "technologies": [
+            { "name": "Python", "icon": "/assets/icons/python.svg" },
+            { "name": "Django", "icon": "/assets/icons/django.svg" },
+            { "name": "React", "icon": "/assets/icons/react.svg" },
+            { "name": "TypeScript", "icon": "/assets/icons/typescript.svg" },
+            { "name": "Celery", "icon": "/assets/icons/celery.png" },
+            { "name": "Redis", "icon": "/assets/icons/redis.png" },
+            { "name": "MySQL", "icon": "/assets/icons/mysql.svg" },
+            { "name": "TensorFlow", "icon": "/assets/icons/tensorflow.png" }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Nomada 🧭",
+        "description": [
+            "Nomada is a travel app that helps users discover and plan trips to unique destinations using AI. It features personalized recommendations, such as duration, budget, interests and even weather conditions.",
+            "The web app is built with WordPress and integrates with the OpenAI API  to generate tailored travel plans."
+        ],
+        "image": "/assets/images/nomada/landing-page.png",
+        "technologies": [
+            { "name": "WordPress", "icon": "/assets/icons/wordpress.png" },
+            { "name": "JavaScript", "icon": "/assets/icons/javascript.png" },
+            { "name": "OpenAI API", "icon": "/assets/icons/openai.png" },
+            { "name": "Google Cloud", "icon": "/assets/icons/google-cloud.png" }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "General Services Website 🛠️",
+        "description": [
+            "This project involved creating a website for a general services company, focusing on user-friendly design and functionality. The site includes the company showcase, service listings, contact forms, etc.",
+            "Built with Astro, the website features a modern, responsive design and integrates with various APIs for enhanced functionality."
+        ],
+        "image": "/assets/images/general-services/landing-page.png",
+        "technologies": [
+            { "name": "Astro", "icon": "/assets/icons/astro.svg" },
+            { "name": "JavaScript", "icon": "/assets/icons/javascript.png" },
+            { "name": "HTML", "icon": "/assets/icons/html.png" },
+            { "name": "Tailwind CSS", "icon": "/assets/icons/tailwindcss.svg" },
+            { "name": "Netlify CMS", "icon": "/assets/icons/netlify.png" }
+        ]
+    }
+]
