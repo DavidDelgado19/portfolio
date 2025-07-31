@@ -1,11 +1,10 @@
 import { motion } from "motion/react"
 import MockupCanvas from "../../canvas/MockupCanvas"
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 import ChromaGrid from "../../ui/components/ChromaGrid"
 import { useInView } from "motion/react"
 
-function Slide() {
-
+function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null> }) {
     return (
         <section className="relative pt-24 grid place-items-center h-screen w-full">
             <div className="grid lg:grid-cols-[7fr_5fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width-projects">
@@ -18,7 +17,10 @@ function Slide() {
                         Nomada uses AI to suggest routes tailored to each traveler, considering trip duration, travel style, budget and even weather conditions — all in one intuitive web app.
                     </p>
 
-                    <button className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20">
+                    <button 
+                        className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-green-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20"
+                        onClick={() => window.scrollTo({ top: contentRef.current?.offsetTop, behavior: "smooth" })}
+                    >
                         <div className="flex items-center gap-3">
                             Read more
                             <i className="fa-solid fa-arrow-down-long fa-xs" />
@@ -41,7 +43,6 @@ function Slide() {
 }
 
 function Content() {
-
     const techStackSectionRef = useRef<HTMLDivElement>(null)
     const isTechStackInView = useInView(techStackSectionRef, { once: true, margin: "-100px 0px -100px 0px" })
 
@@ -53,7 +54,7 @@ function Content() {
                         <SectionTitle 
                             title="Travel Planning Reimagined"
                             subtitle="Project Overview"
-                            icon="fa-hospital"
+                            icon="fa-plane -rotate-45"
                         />
                         <div className="text-soft-white text-md font-normal space-y-8 mt-2">
                             <div className="flex items-start gap-4">
@@ -147,13 +148,13 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     return (
         <div className="flex flex-col items-start">
             <div className="relative flex items-center gap-4 mb-6">
-                <div className="grid place-items-center size-8 bg-gradient-to-br from-red-500/50 to-purple-600/50 rounded-full border-2 border-soft-white/20">
+                <div className={`grid place-items-center size-8 bg-gradient-to-br from-green-500/50 to-purple-600/50 rounded-full border-2 border-soft-white/20`}>
                     <i className={`${icon} fa-solid fa-sm text-soft-white`} />
                 </div>
                 <img 
-                    src="/assets/images/calcivision/heartbeat-pulse.svg" 
+                    src="/assets/images/nomada/dash-trail.png" 
                     alt="Heartbeat Pulse"
-                    className="mask-fade-ltr absolute left-6 top-1/2 -translate-y-1/2 aspect-auto w-60 -z-3"
+                    className="mask-fade-ltr absolute left-8 top-1/2 -translate-y-1/2 aspect-auto w-80 -z-3"
                 />
                 <h2 className="text-lg font-semibold text-soft-white">{subtitle}</h2>
             </div>

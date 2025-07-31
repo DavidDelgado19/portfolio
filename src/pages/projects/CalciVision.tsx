@@ -7,7 +7,7 @@ import ChromaGrid from "../../ui/components/ChromaGrid"
 import { useInView } from "motion/react"
 import LetterStack from "../../ui/components/LetterStack"
 
-function Slide() {
+function Slide({ contentRef } : { contentRef: React.RefObject<HTMLDivElement|null> }) {
 
     return (
         <section className="relative pt-24 grid place-items-center h-screen w-full">
@@ -22,7 +22,10 @@ function Slide() {
                     </p>
 
                     <div className="flex gap-4">
-                        <button className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20">
+                        <button 
+                            className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20"
+                            onClick={() => window.scrollTo({ top: contentRef.current?.offsetTop, behavior: "smooth" })}
+                        >
                             <div className="flex items-center gap-3">
                                 Read more
                                 <i className="fa-solid fa-arrow-down-long fa-xs" />
@@ -53,7 +56,6 @@ function Slide() {
 }
 
 function Content() {
-
     const timelineSectionRef = useRef<HTMLDivElement>(null)
     const [activeTimelineStep, setActiveTimelineStep] = useState<number>(0)
     const [stepProgress, setStepProgress] = useState<number>(0)
@@ -423,7 +425,7 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
                 <img 
                     src="/assets/images/calcivision/heartbeat-pulse.svg" 
                     alt="Heartbeat Pulse"
-                    className="mask-fade-ltr absolute left-6 top-1/2 -translate-y-1/2 aspect-auto w-60 -z-3"
+                    className="mask-fade-ltr absolute left-4 top-1/2 -translate-y-1/2 aspect-auto w-60 -z-3"
                 />
                 <h2 className="text-lg font-semibold text-soft-white">{subtitle}</h2>
             </div>

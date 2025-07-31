@@ -25,7 +25,7 @@ function Timeline({ steps, activeTimelineStep, setActiveTimelineStep, stepProgre
                 {Array.from({ length: steps }).map((_, idx, arr) => (
                     <Fragment key={idx}>
                         <li 
-                            className={`relative grid place-items-center size-12 rounded-lg shadow-lg cursor-pointer bg-gradient-to-br ${activeTimelineStep === idx ? 'from-red-500/80 to-purple-500/80 shadow-purple-500/30 scale-110' : 'scale-100'} ${activeTimelineStep > idx ? "from-red-500/50 to-purple-500/50 shadow-purple-500/20" : "from-gray-500/40 to-gray-600/40 scale-100"} transition-all duration-200`}
+                            className={`relative grid place-items-center size-12 rounded-lg shadow-lg cursor-pointer bg-gradient-to-br ${activeTimelineStep === idx ? `from-red-500/80 to-purple-500/80 shadow-purple-500/30 scale-110` : 'scale-100'} ${activeTimelineStep > idx ? `from-red-500/50 to-purple-500/50 shadow-purple-500/20` : "from-gray-500/40 to-gray-600/40 scale-100"} transition-all duration-200`}
                             onClick={() => {
                                 setActiveTimelineStep(idx)
                                 scrollToStep(idx)
@@ -40,7 +40,7 @@ function Timeline({ steps, activeTimelineStep, setActiveTimelineStep, stepProgre
                         {idx < arr.length - 1 && (
                             <div className={`relative w-1 h-6 rounded-full ${activeTimelineStep === idx ? "bg-purple-500/20" : "bg-soft-white/10"}`}>
                                 <div 
-                                    className="absolute top-0 left-0 w-full h-4 bg-gradient-to-b to-red-500/80 from-purple-500/80 rounded-full" 
+                                    className="absolute top-0 left-0 w-full h-4 bg-gradient-to-b to-red-500/80 from-purple-500/80 rounded-full"
                                     style={{ height: activeTimelineStep > idx ? '100%' : activeTimelineStep === idx ? `${stepProgress * 100}%` : '0%' }}
                                 />
                             </div>
