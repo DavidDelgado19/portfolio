@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { Float, GradientTexture, Html, MeshDistortMaterial, Sparkles } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import DNA from "../models/DNA";
 
 const INITIAL_DISTORT = 0.3
@@ -14,9 +14,7 @@ const INITIAL_ORBIT_SPEED = 1
 const TARGET_ORBIT_SPEED = 5
 
 
-export default function FloatingBlob({ setOrbitMultiplier }: { setOrbitMultiplier: React.Dispatch<React.SetStateAction<number>> }) {
-    
-    const [boost, setBoost] = useState<boolean>(false)
+export default function FloatingBlob({ setOrbitMultiplier, setBoost }: { setOrbitMultiplier: React.Dispatch<React.SetStateAction<number>>, setBoost: React.Dispatch<React.SetStateAction<boolean>> }) {
 
     const meshRef = useRef<THREE.Mesh>(null)
     const matRef = useRef<any>(null)

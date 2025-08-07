@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { AnimatePresence, motion } from 'motion/react';
 import FloatingBlob from "../ui/components/FloatingBlob";
 import CanvasLoader from "../ui/components/CanvasLoader";
+import MetaBalls from "../ui/components/MetaBalls";
 
 export default function StackCanvas() {
     const astroTexture = useLoader(TextureLoader, '/assets/icons/astro.svg')
@@ -22,53 +23,81 @@ export default function StackCanvas() {
     const typescriptTexture = useLoader(TextureLoader, '/assets/icons/typescript.svg')
 
     const [orbitMultiplier, setOrbitMultiplier] = useState<number>(1)
+    const [boost, setBoost] = useState<boolean>(false)
 
     return (
-        <Canvas camera={{ position: [0, 0, 8], fov: 25 }}>
-            <Suspense fallback={<CanvasLoader />}>
-                {/*<Environment preset="night" blur={1} />*/}
-                <ambientLight intensity={0.4} />
-                <directionalLight position={[5, 5, 5]} intensity={1} />
+        <>
+            <Canvas camera={{ position: [0, 0, 8], fov: 25 }}>
+                <Suspense fallback={<CanvasLoader />}>
+                    <ambientLight intensity={0.4} />
+                    <directionalLight position={[5, 5, 5]} intensity={1} />
 
-                <FloatingBlob setOrbitMultiplier={setOrbitMultiplier} />
+                    <FloatingBlob setOrbitMultiplier={setOrbitMultiplier} setBoost={setBoost} />
 
-                <OrbitPath 
-                    axis='x' 
-                    inclination={11 * Math.PI / 15} 
-                    secondaryInclination={Math.PI / 16} 
-                    offset={Math.PI /3}
-                >
-                    <OrbitingIcon texture={reactTexture} label='React' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={tailwindcssTexture} label='TailwindCSS' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={figmaTexture} label='Figma' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={typescriptTexture} label='Typescript' orbitMultiplier={orbitMultiplier} />
-                </OrbitPath>
+                    <OrbitPath 
+                        axis='x' 
+                        inclination={11 * Math.PI / 15} 
+                        secondaryInclination={Math.PI / 16} 
+                        offset={Math.PI /3}
+                    >
+                        <OrbitingIcon texture={reactTexture} label='React' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={tailwindcssTexture} label='TailwindCSS' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={figmaTexture} label='Figma' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={typescriptTexture} label='Typescript' orbitMultiplier={orbitMultiplier} />
+                    </OrbitPath>
 
-                <OrbitPath 
-                    axis='x' 
-                    inclination={-11 * Math.PI / 15} 
-                    secondaryInclination={Math.PI / 16} 
-                    offset={2 * Math.PI / 3}
-                >
-                    <OrbitingIcon texture={javaTexture} label='Java' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={pythonTexture} label='Python' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={springTexture} label='Spring' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={djangoTexture} label='Django' orbitMultiplier={orbitMultiplier} />
-                </OrbitPath>
+                    <OrbitPath 
+                        axis='x' 
+                        inclination={-11 * Math.PI / 15} 
+                        secondaryInclination={Math.PI / 16} 
+                        offset={2 * Math.PI / 3}
+                    >
+                        <OrbitingIcon texture={javaTexture} label='Java' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={pythonTexture} label='Python' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={springTexture} label='Spring' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={djangoTexture} label='Django' orbitMultiplier={orbitMultiplier} />
+                    </OrbitPath>
 
-                <OrbitPath 
-                    axis='z'  
-                    inclination={11 * Math.PI / 20} 
-                    secondaryInclination={11 * Math.PI / 20} 
-                    offset={Math.PI /2}
-                >
-                    <OrbitingIcon texture={astroTexture} label='Astro' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={mysqlTexture} label='MySQL' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={dockerTexture} label='Docker' orbitMultiplier={orbitMultiplier} />
-                    <OrbitingIcon texture={gitTexture} label='Git' orbitMultiplier={orbitMultiplier} />
-                </OrbitPath>
-            </Suspense>
-        </Canvas>
+                    <OrbitPath 
+                        axis='z'  
+                        inclination={11 * Math.PI / 20} 
+                        secondaryInclination={11 * Math.PI / 20} 
+                        offset={Math.PI /2}
+                    >
+                        <OrbitingIcon texture={astroTexture} label='Astro' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={mysqlTexture} label='MySQL' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={dockerTexture} label='Docker' orbitMultiplier={orbitMultiplier} />
+                        <OrbitingIcon texture={gitTexture} label='Git' orbitMultiplier={orbitMultiplier} />
+                    </OrbitPath>
+                </Suspense>
+            </Canvas>
+
+            {/* METABALLS */}
+            <div className="absolute top-0 left-25 size-80 -z-10">
+                <MetaBalls 
+                    className="w-full h-full relative"
+                    color="#1a1a1c"
+                    ballCount={10}
+                    animationSize={32}
+                    enableTransparency={true}
+                    enableMouseInteraction={false}
+                    clumpFactor={1}
+                    speed={boost ? 1 : 0.2}
+                />
+            </div>
+            <div className="absolute top-40 -right-10 size-120 -z-10">
+                <MetaBalls 
+                    className="w-full h-full relative"
+                    color="#1a1a1c"
+                    ballCount={15}
+                    animationSize={25}
+                    enableTransparency={true}
+                    enableMouseInteraction={false}
+                    clumpFactor={0.9}
+                    speed={boost ? 0.5 : 0.1}
+                />
+            </div>
+        </>
     )
 }
 

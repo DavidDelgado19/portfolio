@@ -1,12 +1,14 @@
 import { motion, useInView } from "motion/react"
 import RoomScene from "../canvas/RoomScene"
 import StackCanvas from "../canvas/StackCanvas"
-import { useRef, useState } from "react"
+import { useRef, useState, useEffect } from "react"
 import FlashlightCanvas from "../canvas/FlashlightCanvas"
 import ProjectTabs from "../ui/components/ProjectTabs"
 import Navbar from "../ui/components/Navbar"
 import Footer from "../ui/components/Footer"
 import GradientText from "../ui/components/GradientText"
+import MagicBento from "../ui/components/MagicBento"
+import MetaBalls from "../ui/components/MetaBalls"
 
 export default function Me() {
 
@@ -118,7 +120,7 @@ export default function Me() {
                     >
                         Frameworks, libraries & languages I'm used to
                     </motion.h4>
-
+                    
                     <motion.div 
                         ref={textRef}
                         initial={{ opacity: 0, y: 60 }}
@@ -134,8 +136,6 @@ export default function Me() {
                                 transition={{ duration: 0.4, ease: [.54, .25, .75, .58], delay: 0.8 }}
                                 className='relative inline-block py-px pl-3 pr-2 font-mono font-bold uppercase text-xl text-soft-white bg-[#8b5cf6]'
                             >
-                                {/*<div className='absolute -top-1 left-3 w-5 h-[6px] bg-[#8b5cf6]' />
-                                <div className='absolute -top-1 right-3 w-5 h-[6px] bg-[#8b5cf6]' />*/}
                                 <div className='absolute top-1/2 transform -translate-y-1/2 -right-1 w-2 h-4 bg-[#8b5cf6]' />
                                 block
                             </motion.div> 
@@ -145,7 +145,6 @@ export default function Me() {
                                 transition={{ duration: 0.4, ease: [.54, .25, .75, .58], delay: 1.2 }}
                                 className='puzzle-block relative inline-block py-px pl-3 pr-2 font-mono font-bold uppercase text-xl text-[#8b5cf6] bg-soft-white'
                             >
-                                {/*<div className='absolute -top-1 left-1/2 transform -translate-x-1/2 w-5 h-[6px] bg-soft-white' />*/}
                                 <div className='absolute top-1/2 transform -translate-y-1/2 -right-1 w-2 h-4 bg-soft-white' />
                                 by
                             </motion.div>
@@ -155,9 +154,6 @@ export default function Me() {
                                 transition={{ duration: 0.4, ease: [.54, .25, .75, .58], delay: 1.6 }}
                                 className='puzzle-block relative inline-block py-px pl-3 pr-2 font-mono font-bold uppercase text-xl text-soft-white bg-[#8b5cf6]'
                             >
-                                {/*<div className='absolute -top-1 left-3 w-5 h-[6px] bg-[#8b5cf6]' />
-                                <div className='absolute -top-1 right-3 w-5 h-[6px] bg-[#8b5cf6]' />
-                                <div className='absolute top-1/2 transform -translate-y-1/2 -right-1 w-2 h-4 bg-[#8b5cf6]' />*/}
                                 block
                             </motion.div>
                         </span>
@@ -218,19 +214,31 @@ export default function Me() {
             </section>
 
             {/* AURORA EFFECTS - STACK/SKILLS SECTION */}
-                <div className="absolute top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
-                    <div className="absolute top-580 left-20 size-92 bg-[#3b82f6]/30 rounded-full filter blur-3xl animate-long-pulse" />
-                    <div className="absolute top-310 left-1/2 -translate-x-1/2 size-140 bg-[#8b5cf6]/10 rounded-full filter blur-2xl animate-long-pulse" />
-                    <div className="absolute top-460 left-1/2 w-[85vw] h-40 -translate-x-1/2 -rotate-6 blur-2xl rounded-[50%] bg-gradient-to-r from-[#3b82f6]/30 via-[#8b5cf6]/20 to-[#3b82f6]/30 animate-long-pulse" />
-                </div>
-                <div className="absolute inset-0 -z-10 overflow-hidden aurora-fadeout pointer-events-none">
-                    <div className="absolute top-280 -left-10 w-[150px] h-[500px] bg-gradient-to-b from-[#8b5cf6]/30 via-[#3b82f6]/20 to-[#8b5cf6]/20 blur-2xl rounded-br-[80%] rounded-tr-[80%] -rotate-[2deg] pointer-events-none animate-long-pulse -z-10" />
-                </div>
+            <div className="absolute top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+                <div className="absolute top-580 left-20 size-92 bg-[#3b82f6]/30 rounded-full filter blur-3xl animate-long-pulse" />
+                <div className="absolute top-310 left-1/2 -translate-x-1/2 size-140 bg-[#8b5cf6]/10 rounded-full filter blur-2xl animate-long-pulse" />
+                <div className="absolute top-460 left-1/2 w-[85vw] h-40 -translate-x-1/2 -rotate-6 blur-2xl rounded-[50%] bg-gradient-to-r from-[#3b82f6]/30 via-[#8b5cf6]/20 to-[#3b82f6]/30 animate-long-pulse" />
+            </div>
+            <div className="absolute inset-0 -z-10 overflow-hidden aurora-fadeout pointer-events-none">
+                <div className="absolute top-280 -left-10 w-[150px] h-[500px] bg-gradient-to-b from-[#8b5cf6]/30 via-[#3b82f6]/20 to-[#8b5cf6]/20 blur-2xl rounded-br-[80%] rounded-tr-[80%] -rotate-[2deg] pointer-events-none animate-long-pulse -z-10" />
+            </div>
 
             {/* BENTO GRID SECTION */}
             <section className='relative w-full py-32'>
-                <div className='grid grid-rows-11 grid-cols-9 gap-4 mx-auto responsive-width h-310'>
-                    <div className='bento-grid-bio bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg'>
+                <div className="mx-auto responsive-width">
+                    <motion.h2 
+                        ref={titleRef}
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={isTitleInView ? { opacity: 1, y: 0 } : {}}
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
+                        className='text-6xl font-bold mb-16'
+                    >
+                        My Profile
+                    </motion.h2>
+                </div>
+
+                <MagicBento>
+                    <div className='bento-grid-card bento-grid-bio w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
                         <div className='grid grid-cols-2 gap-6 h-full'>
                             <img src='/assets/images/grid1.png' alt='Profile Picture' className='w-full h-full object-contain' />
                             <div className='flex flex-col'>
@@ -241,7 +249,7 @@ export default function Me() {
                         </div>
                     </div>
 
-                    <div className='bento-grid-timezone bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg'>
+                    <div className='bento-grid-card bento-grid-timezone w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
                         <div className='grid grid-rows-[auto_1fr] gap-6 h-full'>
                             <div className='grid place-items-center w-full'>
                                 <img src='/assets/images/map_pin.png' alt='Map Pin' className='size-24 object-contain' />
@@ -259,7 +267,7 @@ export default function Me() {
                         </div>
                     </div>
 
-                    <div className='bento-grid-future bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg'>
+                    <div className='bento-grid-card bento-grid-future w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
                         <div className='grid grid-rows-[auto_1fr] gap-6 h-full'>
                             <div className='grid place-items-center w-full'>
                                 <img src='/assets/images/rocket.png' alt='Rocket' className='size-24 object-contain' />
@@ -270,18 +278,18 @@ export default function Me() {
                             </div>
                         </div>
                     </div>
-                    <div className='bento-grid-canvas bento-grid-card bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 rounded-lg w-full h-full overflow-hidden'>
-                        {/* FLASHLIGHT CANVAS - agora com position relative para conter o Canvas absoluto */}
+
+                    <div className='bento-grid-canvas bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 rounded-lg w-full h-full overflow-hidden'>
                         <div className='relative w-full h-full'>
                             <FlashlightCanvas />
                         </div>
                     </div>
 
-                    <div className='bento-grid-projects bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg'>
+                    <div className='bento-grid-card bento-grid-projects bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
                         <ProjectTabs />
                         <img src="/assets/images/spotlight1.png" alt="Spotlight" className='absolute right-0 top-0 h-full' />
                     </div>
-                </div>
+                </MagicBento>
             </section>
 
             <section className='relative w-full pt-12'>
@@ -367,5 +375,25 @@ function SplitText({ text, isHovering }: { text: string, isHovering: boolean }) 
                 </motion.span>
             ))}
         </span>
+    )
+}
+
+interface BentoGridCardProps {
+    className?: string;
+    children: React.ReactNode;
+}
+
+function BentoGridCard({ children, className } : BentoGridCardProps) {
+    const cardRef = useRef<HTMLDivElement>(null)
+
+    return (
+        <div 
+            ref={cardRef}
+            className={`bento-grid-card ${className}`}
+            //onPointerMove={handlePointerMove}
+            //onPointerLeave={handlePointerLeave}
+        >
+            {children}
+        </div>
     )
 }

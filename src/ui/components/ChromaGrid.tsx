@@ -99,7 +99,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
       onPointerLeave={handleLeave}
     >
       {items.map((card, idx) => (
-        <motion.article
+        <motion.div
           key={idx}
           initial={{ opacity: 0, scale: 0.9, y: 40 }}
           animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
@@ -117,12 +117,34 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
         >
           <div className="relative flex z-1 flex-1 bg-transparent transition-colors ease-in-out">
             <div 
-              className="flex-2 group-hover:flex-[3] flex justify-center items-center h-full p-1 transition-all duration-300"
+              className="flex-2 group-hover:flex-[3] relative flex justify-center items-center h-full p-1 transition-all duration-300"
               style={{
                 background: card.imageGradient || "transparent",
               } as React.CSSProperties }
             >
               <img src={card.icon} alt={card.icon} className="my-auto w-full h-auto max-w-24 object-contain scale-80 group-hover:scale-100 transition-transform" />
+
+              {/* SHINY ICONS */}
+              {[
+                { top: '10%', left: '15%' },
+                { top: '20%', right: '25%' },
+                { bottom: '28%', right: '8%' },
+                { bottom: '22%', left: '22%' },
+                { bottom: '8%', left: '50%' },
+              ].map((position, idx) =>
+                <div 
+                  key={idx}
+                  className="absolute size-auto z-1 opacity-0 transition-opacity duration-800 group-hover:opacity-20"
+                  style={{
+                    ...(position.top !== undefined ? { top: position.top } : null),
+                    ...(position.left !== undefined ? { left: position.left } : null),
+                    ...(position.bottom !== undefined ? { bottom: position.bottom } : null),
+                    ...(position.right !== undefined ? { right: position.right } : null),
+                  }}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 256 256"><path fill="currentColor" d="M240 128a15.79 15.79 0 0 1-10.5 15l-63.44 23.07L143 229.5a16 16 0 0 1-30 0l-23.06-63.44L26.5 143a16 16 0 0 1 0-30l63.44-23.06L113 26.5a16 16 0 0 1 30 0l23.07 63.44L229.5 113a15.79 15.79 0 0 1 10.5 15"/></svg>
+                </div>
+              )}
             </div>
             <div className="flex-6 flex flex-col p-4">
               <h3 className="text-soft-white text-xl font-bold mb-4">{card.title}</h3>
@@ -141,7 +163,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
               </div>
             </div>
           </div>
-        </motion.article>
+        </motion.div>
       ))}
       <div className="chroma-overlay" />
       <div ref={fadeRef} className="chroma-fade" />
