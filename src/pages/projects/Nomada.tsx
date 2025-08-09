@@ -1,6 +1,5 @@
-import { motion } from "motion/react"
 import MockupCanvas from "../../canvas/MockupCanvas"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import ChromaGrid from "../../ui/components/ChromaGrid"
 import { useInView } from "motion/react"
 
@@ -9,17 +8,21 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
         <section className="relative pt-24 grid place-items-center h-screen w-full">
             <div className="grid lg:grid-cols-[7fr_5fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width-projects">
                 <div className="flex flex-col items-start">
-                    <h1 className="text-5xl font-bold mb-6">Nomada</h1>
-                    <p className="text-xl font-semibold mb-4">
+                    <h1 className="text-5xl font-bold mb-6" data-swiper-parallax="-500">
+                        Nomada
+                    </h1>
+                    <p className="text-xl font-semibold mb-4" data-swiper-parallax="-300">
                         A smart travel planner that generates custom itineraries based on your preferences, time, and budget.
                     </p>
-                    <p className="text-md font-normal mb-12">
+                    <p className="text-md font-normal mb-12" data-swiper-parallax="-200">
                         Nomada uses AI to suggest routes tailored to each traveler, considering trip duration, travel style, budget and even weather conditions — all in one intuitive web app.
                     </p>
 
                     <button 
                         className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-green-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20"
                         onClick={() => window.scrollTo({ top: contentRef.current?.offsetTop, behavior: "smooth" })}
+                        data-swiper-parallax="-500"
+                        data-swiper-parallax-duration="1400"
                     >
                         <div className="flex items-center gap-3">
                             Read more
@@ -27,7 +30,9 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                         </div>
                     </button>
                 </div>
-                <div className="h-full" /> {/* Placeholder for alignment */}
+                <div data-swiper-parallax="-500" data-swiper-parallax-duration="1800">
+                    <Mockup />
+                </div>
             </div>
 
             {/* BACKGROUND VIDEO */}
@@ -101,7 +106,25 @@ function Content() {
                     </div>
                     <div className="grid grid-cols-2 grid-rows-1 items-start gap-12 min-h-80">
                         {/* COMPASS */}
-                        <div className="h-full bg-white/20" />
+                        <div className="relative grid place-items-center size-14 bg-soft-white/20 rounded-full">
+                            
+                            {/* Contorno branco usando drop-shadow */}
+                            <img
+                                src="/assets/icons/wordpress.png"
+                                alt="WordPress Contorno"
+                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-12 z-0"
+                                style={{
+                                    filter: "brightness(0) invert(1) drop-shadow(0 0 2px white)",
+                                    opacity: 1,
+                                }}
+                            />
+                            {/* Imagem principal */}
+                            <img
+                                src="/assets/icons/wordpress.png"
+                                alt="WordPress"
+                                className="relative size-10 z-10"
+                            />
+                        </div>
 
                         {/* CHROMA GRID */}
                         <ChromaGrid
@@ -163,16 +186,26 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     )
 }
 
-function Mockup({ swiperTranslate, transitionDuration }: { swiperTranslate: number, transitionDuration: number }) {
+function Mockup() {
+    const [showModel, setShowModel] = useState(false);
+  
+    // Atrasar a montagem do modelo
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setShowModel(true);
+        }, 100); // 100ms de delay
+        
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
-        <div 
-            className="absolute top-[calc(50%+4rem)] right-1/16 size-125 z-5"
-            style={{ 
-                transform: `translateX(${swiperTranslate}px) translateY(-50%)`,
-                transition: `transform ${transitionDuration}ms ease`,
-            }}
-        >
-            <MockupCanvas videoPath="/assets/videos/CalciVision_Demo.mp4" />
+        <div className="size-125">
+            {showModel && (
+                <MockupCanvas 
+                    videoPath="/assets/videos/nature_forest_background.mp4" 
+                    device="desktop" 
+                />
+            )}
         </div>
     )
 }

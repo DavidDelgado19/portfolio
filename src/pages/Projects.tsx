@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore from "swiper";
 import { useSearchParams } from "react-router-dom";
+import { Parallax } from "swiper/modules";
 
 interface ProjectComponentModule {
     (): null;
@@ -42,8 +43,6 @@ export default function Projects() {
 
     const [activeProject, setActiveProject] = useState<number>(0)
     const [lateralZones, setLateralZones] = useState({ left: false, right: false })
-    const [swiperTranslate, setSwiperTranslate] = useState<number>(0)
-    const [transitionDuration, setTransitionDuration] = useState<number>(0)
 
     const projects: Project[] = [ 
         {
@@ -84,7 +83,6 @@ export default function Projects() {
     }, [searchParams])
 
     const ActiveProjectContent = projects[activeProject].component.Content
-    const ActiveProjectMockup = projects[activeProject].component.Mockup
 
     return (
         <main className="relative h-screen">
@@ -137,8 +135,8 @@ export default function Projects() {
                     resistanceRatio={0}
                     speed={1200}
                     nested={true}
-                    onSetTranslate={(_, translate) => setSwiperTranslate(translate)}
-                    onSetTransition={(_, duration) => setTransitionDuration(duration)}
+                    parallax={true}
+                    modules={[ Parallax ]}
                 >
                     {projects.map((ProjectObj, idx) => (
                         <SwiperSlide key={idx}>
@@ -151,9 +149,6 @@ export default function Projects() {
                     ))}
                 </Swiper>
             </div>
-
-            {/* MOCKUP CANVAS */}
-            {ActiveProjectMockup && <ActiveProjectMockup swiperTranslate={swiperTranslate} transitionDuration={transitionDuration} />}
 
             {/* PROJECT CONTENT */}
             {ActiveProjectContent && (

@@ -1,14 +1,13 @@
 import { motion, useInView } from "motion/react"
 import RoomScene from "../canvas/RoomScene"
 import StackCanvas from "../canvas/StackCanvas"
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState } from "react"
 import FlashlightCanvas from "../canvas/FlashlightCanvas"
 import ProjectTabs from "../ui/components/ProjectTabs"
 import Navbar from "../ui/components/Navbar"
 import Footer from "../ui/components/Footer"
 import GradientText from "../ui/components/GradientText"
 import MagicBento from "../ui/components/MagicBento"
-import MetaBalls from "../ui/components/MetaBalls"
 
 export default function Me() {
 
@@ -375,25 +374,5 @@ function SplitText({ text, isHovering }: { text: string, isHovering: boolean }) 
                 </motion.span>
             ))}
         </span>
-    )
-}
-
-interface BentoGridCardProps {
-    className?: string;
-    children: React.ReactNode;
-}
-
-function BentoGridCard({ children, className } : BentoGridCardProps) {
-    const cardRef = useRef<HTMLDivElement>(null)
-
-    return (
-        <div 
-            ref={cardRef}
-            className={`bento-grid-card ${className}`}
-            //onPointerMove={handlePointerMove}
-            //onPointerLeave={handlePointerLeave}
-        >
-            {children}
-        </div>
     )
 }

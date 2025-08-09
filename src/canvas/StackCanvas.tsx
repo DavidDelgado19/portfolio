@@ -1,4 +1,4 @@
-import { Environment, Html, Line } from "@react-three/drei";
+import { Html, Line } from "@react-three/drei";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Children, cloneElement, isValidElement, Suspense, useMemo, useRef, useState } from "react";
 import { Group, Texture, TextureLoader, Vector3 } from "three";

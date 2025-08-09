@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import MockupCanvas from "../../canvas/MockupCanvas"
 
 function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null> }) {
@@ -6,11 +7,13 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
         <section className="relative pt-24 grid place-items-center h-screen w-full">
             <div className="grid lg:grid-cols-[7fr_5fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width-projects">
                 <div className="flex flex-col items-start">
-                    <h1 className="text-5xl font-bold mb-6">Arcadia</h1>
-                    <p className="text-xl font-semibold mb-4">
+                    <h1 className="text-5xl font-bold mb-6" data-swiper-parallax="-500">
+                        Arcadia
+                    </h1>
+                    <p className="text-xl font-semibold mb-4" data-swiper-parallax="-300">
                         A web platform that leverages machine learning models to detect and classify aortic valve calcification in echocardiography images.
                     </p>
-                    <p className="text-md font-normal mb-12">
+                    <p className="text-md font-normal mb-12" data-swiper-parallax="-200">
                         It offers tools for manual and automatic annotation, calcium quantification, batch analysis, and clinical report generation, as well as patient management features.
                     </p>
 
@@ -18,6 +21,8 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                         <button 
                             className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20"
                             onClick={() => window.scrollTo({ top: contentRef.current?.offsetTop, behavior: "smooth" })}
+                            data-swiper-parallax="-500"
+                            data-swiper-parallax-duration="1400"
                         >
                             <div className="flex items-center gap-3">
                                 Read more
@@ -26,7 +31,9 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                         </button>
                         <button 
                             className="text-md font-normal text-soft-white cursor-pointer px-6 py-2 rounded-full border-2 border-soft-white/50"
-                            onClick={() => window.open("https://www.youtube.com/watch?v=igzgNeoq2Og", "_blank")}
+                            onClick={() => window.open("https://github.com/DavidDelgado19/Arcadia", "_blank")}
+                            data-swiper-parallax="-500"
+                            data-swiper-parallax-duration="1600"
                         >
                             <div className="flex items-center gap-3">
                                 Source Code
@@ -35,7 +42,9 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                         </button>
                     </div>
                 </div>
-                <div className="h-full" /> {/* Placeholder for alignment */}
+                <div data-swiper-parallax="-500" data-swiper-parallax-duration="1800">
+                    <Mockup />
+                </div>
             </div>
 
             {/* BACKGROUND IMAGE */}
@@ -107,16 +116,26 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     )
 }
 
-function Mockup({ swiperTranslate, transitionDuration }: { swiperTranslate: number, transitionDuration: number }) {
+function Mockup() {
+    const [showModel, setShowModel] = useState(false);
+  
+    // Atrasar a montagem do modelo
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setShowModel(true);
+        }, 100); // 100ms de delay
+        
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
-        <div 
-            className="absolute top-[calc(50%+4rem)] right-1/16 size-125 z-5"
-            style={{ 
-                transform: `translateX(${swiperTranslate}px) translateY(-50%)`,
-                transition: `transform ${transitionDuration}ms ease`,
-            }}
-        >
-            <MockupCanvas videoPath="/assets/videos/CalciVision_Demo.mp4" />
+        <div className="size-125">
+            {showModel && (
+                <MockupCanvas 
+                    videoPath="/assets/videos/CalciVision_Demo.mp4" 
+                    device="mobile"
+                />
+            )}
         </div>
     )
 }
