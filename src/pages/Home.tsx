@@ -6,30 +6,17 @@ import Navbar from "../ui/components/Navbar";
 
 
 export default function Home() {
-    
-    /*const {
-        targetOffsetX,
-        worldSection,
-        moveLeft,
-        moveRight,
-        isLeftKeyPressed,
-        isRightKeyPressed,
-        isLeftZoneActive,
-        isRightZoneActive,
-        setIsLeftZoneActive,
-        setIsRightZoneActive,
-    } = useWorld();*/
 
     const [menuOpen, setMenuOpen] = useState(true);
-      const [blobClicked, setBlobClicked] = useState(false);
-      const reopenDelay = useRef<number>(0);
-      const cardRef = useRef<HTMLDivElement>(null);
+    const [blobClicked, setBlobClicked] = useState(false);
+    const reopenDelay = useRef<number>(0);
+    const cardRef = useRef<HTMLDivElement>(null);
     
-      const mouseX = useMotionValue(0);
-      const mouseY = useMotionValue(0);
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
     
-      const rotateX = useTransform(mouseY, [0, 1], [-3, 3]);
-      const rotateY = useTransform(mouseX, [0, 1], [3, -3]);
+    const rotateX = useTransform(mouseY, [0, 1], [-3, 3]);
+    const rotateY = useTransform(mouseX, [0, 1], [3, -3]);
     
     useEffect(() => {
         const card = cardRef.current;

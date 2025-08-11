@@ -35,6 +35,7 @@
   --animate-long-pulse: pulse 6s ease-in-out infinite;
   --animate-wave: wave 2s linear infinite;
   --animate-rubberband: rubberband 800ms alternate ease-out;
+  --animate-up-and-down: up-and-down 1.2s ease-in-out infinite;
 
   @keyframes scale-pulse {
     0% {
@@ -117,6 +118,17 @@
     }
     100% {
       transform: scale(1)
+    }
+  }
+  @keyframes up-and-down {
+    0% {
+      transform: translateY(3px)
+    }
+    50% {
+      transform: translateY(-3px)
+    }
+    100% {
+      transform: translateY(3px)
     }
   }
 }
@@ -251,17 +263,6 @@
   .bento-grid-card.focused .bento-light-overlay {
     opacity: 1;
   }
-  /*.bento-grid-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 0.5rem;
-    border: 10px solid transparent;
-    background: var(--gradient-blue-purple) border-box;
-    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-  }*/
   .highlight-label {
     position: relative;
   }
@@ -276,6 +277,23 @@
     mask-composite: exclude;
     pointer-events: none;
   }
+  .circle-fill-btn {
+    position: relative;
+  }
+  .circle-fill-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: green;
+    clip-path: circle(0%);
+    transition-duration: 0.8s;
+  }
+}
+.circle-fill-btn.active::after {
+  clip-path: circle(100%);
 }
 
 body {

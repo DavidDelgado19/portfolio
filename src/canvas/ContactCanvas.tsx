@@ -12,7 +12,7 @@ export default function ContactScene() {
       <pointLight position={[5, 5, 5]} intensity={1} color="#a88fff" />
 
       {/* Partículas de pó */}
-      <FloatingDust count={200} />
+      <FloatingDust count={150} />
 
       {/* Bolhas grandes */}
       <FloatingBubbles />
@@ -20,15 +20,15 @@ export default function ContactScene() {
       {<VideoBackground src="/assets/videos/medium-vecteezy_abstract-ang-blurry-dual-color-gradient-background-with_4444664_medium.mp4" />}
 
       {/* Efeitos de pós-processamento */}
-      <EffectComposer>
-        <DepthOfField
+      {/*<EffectComposer>
+        {<DepthOfField
           focusDistance={0.015}
           focalLength={0.02}
           bokehScale={4}
         />
-        <Bloom intensity={0.8} luminanceThreshold={0.1} luminanceSmoothing={0.9} />
+        <Bloom intensity={0.8} luminanceThreshold={0.1} luminanceSmoothing={0.9} />}
         <Noise opacity={0.02} />
-      </EffectComposer>
+      </EffectComposer>*/}
     </Canvas>
   );
 }
@@ -76,7 +76,7 @@ function FloatingDust({ count = 300 }) {
   );
 }
 
-function Bubble({ position, scale, opacity, iconSrc, iconAlt, link }: { position: [number, number, number]; scale: number; opacity?: number; iconSrc?: string; iconAlt?: string, link?: string }) {
+function Bubble({ position, scale, iconSrc, iconAlt, link }: { position: [number, number, number]; scale: number; iconSrc?: string; iconAlt?: string, link?: string }) {
   const [hovered, setHovered] = useState<boolean>(false)
   const groupRef = useRef<THREE.Group>(null)
 
@@ -106,28 +106,41 @@ function Bubble({ position, scale, opacity, iconSrc, iconAlt, link }: { position
           thickness={0.25}
           roughness={0}
           metalness={0}
-          clearcoat={1}
+          clearcoat={0.5}
           clearcoatRoughness={0}
           ior={1.33}
           color="#fff"
           emissive={iconSrc ? "#a2aae0" : "#b7beed"}
-          emissiveIntensity={0.3}
+          emissiveIntensity={0.4}
+          opacity={1}
           transparent
-          opacity={opacity}
           envMapIntensity={1}
         />
       </mesh>
       {iconSrc && (
         <Html
-          center
           transform
-          position={[scale, -scale / 8, 1.01]}
+          position={[0, 0, 1.01]}
+          style={{
+            width: `${scale * 2}rem`,
+            height: `${scale * 2}rem`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            pointerEvents: 'auto',
+            background: 'yellow',
+          }}
         >
           <img
-              src={iconSrc}
-              alt={iconAlt || 'Icon'}
-              style={{ width: `${scale * 80}px`, height: `${scale * 80}px` }}
-            />
+            src={iconSrc}
+            alt={iconAlt || 'Icon'}
+            style={{
+              width: '80%',
+              height: '80%',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
         </Html>
       )}
     </group>
@@ -138,31 +151,31 @@ function FloatingBubbles() {
   const group = useRef<THREE.Group>(null);
 
   const bubbles: { position: [number, number, number]; scale: number; iconSrc?: string; iconAlt?: string, link?: string }[] = [
-    { position: [-2.6, 0.3, 0], scale: 0.55, iconSrc: "/assets/icons/linkedin-white.svg", iconAlt: "LinkedIn", link: "https://www.google.com" },
-    { position: [-4, -0.5, 0], scale: 0.5, iconSrc: "/assets/icons/github-white.svg", iconAlt: "GitHub", link: "https://www.google.com" },
-    { position: [-2, -1, 0], scale: 0.45, iconSrc: "/assets/icons/x-white.svg", iconAlt: "X/Twitter", link: "https://www.google.com" },
-    { position: [-4.5, 1, 0], scale: 0.4, iconSrc: "/assets/icons/email.svg", iconAlt: "Email", link: "https://www.google.com" },
-    { position: [-6.5, 3.5, -5], scale: 0.7 },
-    { position: [-6.5, -3, -5], scale: 0.6 },
-    { position: [-2, 0, -5], scale: 0.8 },
-    { position: [-3, 3.2, -5], scale: 1 },
-    { position: [-10, -3.5, -5], scale: 0.5 },
-    { position: [-10.5, 0, -5], scale: 0.5 },
+    { position: [-0.6, 0.3, 0], scale: 0.55, iconSrc: "/assets/icons/linkedin-white.svg", iconAlt: "LinkedIn", link: "https://www.google.com" },
+    { position: [-2, -0.5, 0], scale: 0.5, iconSrc: "/assets/icons/github-white.svg", iconAlt: "GitHub", link: "https://www.google.com" },
+    { position: [0, -1, 0], scale: 0.45, iconSrc: "/assets/icons/x-white.svg", iconAlt: "X/Twitter", link: "https://www.google.com" },
+    { position: [-2.5, 1, 0], scale: 0.4, iconSrc: "/assets/icons/email.svg", iconAlt: "Email", link: "https://www.google.com" },
+    { position: [-4.5, 3.5, -5], scale: 0.7 },
+    { position: [-4.5, -3, -5], scale: 0.6 },
+    { position: [0, 0, -5], scale: 0.8 },
+    { position: [-1, 3.2, -5], scale: 1 },
+    { position: [-8, -3.5, -5], scale: 0.5 },
+    { position: [-8.5, 0, -5], scale: 0.5 },
   ];
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     group.current?.children.forEach((child, i) => {
       const mesh = child as THREE.Mesh;
-      mesh.position.x += Math.sin(t + i) * 0.002;
-      mesh.position.y += Math.cos(t + i * 1.2) * 0.002;
+      mesh.position.x += Math.sin(t + i) * 0.001;
+      mesh.position.y += Math.cos(t + i * 1.2) * 0.001;
     });
   });
 
   return (
     <group ref={group}>
       {bubbles.map((b, i) => (
-        <Bubble key={`h-${i}`} {...b} opacity={0.9} />
+        <Bubble key={`h-${i}`} {...b} />
       ))}
     </group>
   );
@@ -195,7 +208,7 @@ function VideoBackground({ src } : { src: string }) {
       <planeGeometry args={[viewport.width * 2, viewport.height * 2]} />
       <meshBasicMaterial
         transparent
-        opacity={0.3}
+        opacity={0.7}
         depthWrite={false}
       />
     </mesh>
