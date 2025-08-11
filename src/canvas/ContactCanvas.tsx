@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { EffectComposer, DepthOfField, Bloom, Noise } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Html } from "@react-three/drei";
 
@@ -17,7 +16,7 @@ export default function ContactScene() {
       {/* Bolhas grandes */}
       <FloatingBubbles />
 
-      {<VideoBackground src="/assets/videos/medium-vecteezy_abstract-ang-blurry-dual-color-gradient-background-with_4444664_medium.mp4" />}
+      <VideoBackground src="/assets/videos/medium-vecteezy_abstract-ang-blurry-dual-color-gradient-background-with_4444664_medium.mp4" />
 
       {/* Efeitos de pós-processamento */}
       {/*<EffectComposer>
@@ -120,23 +119,23 @@ function Bubble({ position, scale, iconSrc, iconAlt, link }: { position: [number
       {iconSrc && (
         <Html
           transform
-          position={[0, 0, 1.01]}
+          position={[0, 0, 0]} // centro da bolha
           style={{
-            width: `${scale * 2}rem`,
-            height: `${scale * 2}rem`,
+            width: `${scale * 5}rem`,    // diâmetro da esfera
+            height: `${scale * 5}rem`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             pointerEvents: 'auto',
-            background: 'yellow',
+            background: 'transparent',
           }}
         >
           <img
             src={iconSrc}
             alt={iconAlt || 'Icon'}
             style={{
-              width: '80%',
-              height: '80%',
+              width: '100%',
+              height: '100%',
               objectFit: 'contain',
               display: 'block',
             }}

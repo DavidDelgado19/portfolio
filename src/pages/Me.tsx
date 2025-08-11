@@ -8,15 +8,20 @@ import Navbar from "../ui/components/Navbar"
 import Footer from "../ui/components/Footer"
 import GradientText from "../ui/components/GradientText"
 import MagicBento from "../ui/components/MagicBento"
+import ScrollTopButton from "../ui/components/ScrollTopButton"
 
 export default function Me() {
 
+    const stackCanvasRef = useRef<HTMLDivElement>(null)
+    const flashlightCanvasRef = useRef<HTMLDivElement>(null)
     const titleRef = useRef<HTMLHeadingElement>(null)
     const subtitleRef = useRef<HTMLHeadingElement>(null)
     const textRef = useRef<HTMLDivElement>(null)
     const paragraphRef = useRef<HTMLParagraphElement>(null)
     const cardWrapperRef = useRef<HTMLDivElement>(null)
 
+    const isStackCanvasInView = useInView(stackCanvasRef, { once: true }) // Optimization
+    const isFlashlightCanvasInView = useInView(flashlightCanvasRef, { once: true }) // Optimization
     const isTitleInView = useInView(titleRef, { once: true })
     const isSubtitleInView = useInView(subtitleRef, { once: true })
     const isTextInView = useInView(textRef, { once: true })
@@ -160,8 +165,8 @@ export default function Me() {
                     </motion.div>
                     
                     {/* STACK CANVAS */}
-                    <div className='relative w-full h-140 my-8'>
-                        <StackCanvas />
+                    <div ref={stackCanvasRef} className='relative w-full h-140 my-8'>
+                        {isStackCanvasInView && <StackCanvas />}
                     </div>
                     
                     <div ref={cardWrapperRef} className="grid grid-cols-3 gap-4 w-full mb-18 min-w-50 items-stretch">
@@ -279,8 +284,8 @@ export default function Me() {
                     </div>
 
                     <div className='bento-grid-canvas bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 rounded-lg w-full h-full overflow-hidden'>
-                        <div className='relative w-full h-full'>
-                            <FlashlightCanvas />
+                        <div ref={flashlightCanvasRef} className='relative w-full h-full'>
+                            {isFlashlightCanvasInView && <FlashlightCanvas />}
                         </div>
                     </div>
 
@@ -304,6 +309,8 @@ export default function Me() {
                     </blockquote>
                 </div>
             </section>
+
+            <ScrollTopButton />
 
             {/* FOOTER SECTION */}
             <section className='relative w-full mt-32 pt-32'>

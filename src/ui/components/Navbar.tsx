@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Fragment, useEffect, useState } from "react";
 
 
@@ -6,6 +6,7 @@ export default function Navbar({ header = true, extraBgColor = true } : { header
 
     const [sticky, setSticky] = useState<boolean>(false)
     const location = useLocation()
+    const navigate = useNavigate()
 
     useEffect(() => {
         const handleScroll = () => {
@@ -58,7 +59,10 @@ export default function Navbar({ header = true, extraBgColor = true } : { header
                     </Fragment>
                 ))}
             </ul>
-            <button className="text-md font-normal text-soft-white cursor-pointer px-4 py-1 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20 hover:animate-rubberband">
+            <button 
+                className="text-md font-normal text-soft-white cursor-pointer px-6 py-1 rounded-full bg-gradient-to-br from-red-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20 hover:animate-rubberband"
+                onClick={() => navigate('/contact', { state: { focusForm: true }})}
+            >
                 <div className="flex items-center gap-3">
                     <i className="fa-solid fa-comment" />
                     Let's chat

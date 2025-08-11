@@ -21,8 +21,8 @@ import { MeshLineGeometry, MeshLineMaterial } from "meshline";
 import * as THREE from "three";
 
 // replace with your own imports, see the usage snippet for details
-import cardGLB from "../../assets/Card.glb";
-import lanyard from "../../assets/lanyard.png";
+import cardGLB from "../../assets/Card1.glb";
+import lanyard from "../../assets/lanyard2.png";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -40,7 +40,7 @@ export default function Lanyard({
   transparent = true,
 }: LanyardProps) {
   return (
-    <div className="relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center">
+    <div className="relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center pointer-events-none">
       <Canvas
         camera={{ position, fov }}
         gl={{ alpha: transparent }}

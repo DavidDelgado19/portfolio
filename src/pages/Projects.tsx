@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore from "swiper";
 import { useSearchParams } from "react-router-dom";
 import { Parallax } from "swiper/modules";
+import ScrollTopButton from "../ui/components/ScrollTopButton";
 
 interface ProjectComponentModule {
     (): null;
@@ -241,6 +242,8 @@ export default function Projects() {
                     projects={projects} 
                 />
             </div>
+
+            <ScrollTopButton />
 
             {/* FOOTER SECTION */}
             <section className='relative w-full mt-32 pt-32'>

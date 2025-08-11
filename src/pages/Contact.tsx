@@ -1,16 +1,26 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ContactCanvas from "../canvas/ContactCanvas";
 import Footer from "../ui/components/Footer";
 import Navbar from "../ui/components/Navbar";
 import Lanyard from "../ui/components/Lanyard";
 import  emailjs from "@emailjs/browser";
+import { useLocation } from "react-router-dom";
 
 export default function Contact() {
     
     const [message, setMessage] = useState<string>('')
     const [submitting, setSubmitting] = useState<boolean>(false)
     const [submitted, setSubmitted] = useState<boolean>(false)
+    
     const formRef = useRef<HTMLFormElement>(null)
+    const nameInputRef = useRef<HTMLInputElement>(null)
+    const location = useLocation()
+
+    useEffect(() => {
+        if(location.state?.focusForm && nameInputRef.current) {
+            nameInputRef.current.focus()
+        }
+    }, [location.state])
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
@@ -47,7 +57,7 @@ export default function Contact() {
                 <ContactCanvas />
             </div>}
 
-            <div className="absolute top-1/2 right-30 -translate-y-1/2 z-2">
+            <div className="absolute top-1/2 right-30 -translate-y-1/2 z-3">
                 <div className="flex flex-col items-center w-120 p-8 bg-white/5 backdrop-blur-md rounded-xl border-2 border-white/10 shadow-2xl shadow-black/20">
                     <h2 className="text-2xl font-bold mb-4">Share Your Thoughts!</h2>
                     <img src="/assets/images/wavy-line.png" alt="Wavy line" className="h-5 opacity-50 mb-6" />
@@ -59,6 +69,7 @@ export default function Contact() {
                         <div>
                             <label htmlFor="name" className="text-md text-soft-white">Name</label>
                             <input 
+                                ref={nameInputRef}
                                 type="text" 
                                 id="name" 
                                 name="name"
@@ -112,7 +123,7 @@ export default function Contact() {
                             className={`circle-fill-btn ${submitted ? 'active' : ''} w-full flex justify-center items-center gap-2 py-[6px] bg-purple-700 text-lg font-semibold rounded-lg cursor-pointer overflow-hidden mt-2`}
                         >
                             {submitting ? (
-                                <div className="flex items-center gap-1 h-full" role="status">
+                                <div className="flex items-center gap-1 h-full py-[6px]" role="status">
                                     <div className="inline-block bg-soft-white size-2 rounded-full animate-up-and-down" style={{ animationDelay: '0ms' }} />
                                     <div className="inline-block bg-soft-white size-2 rounded-full animate-up-and-down" style={{ animationDelay: '150ms' }} />
                                     <div className="inline-block bg-soft-white size-2 rounded-full animate-up-and-down" style={{ animationDelay: '300ms' }} />
@@ -133,8 +144,8 @@ export default function Contact() {
                 </div>
             </div>
 
-            <div className="absolute top-0 left-0 w-full h-full z-1 pointer-events-none">
-                <Lanyard position={[0, 0, 20]} gravity={[0, -40, 0]} /> 
+            <div className="absolute top-0 left-0 w-full h-full z-2 pointer-events-none">
+                <Lanyard position={[0, 0, 20]} gravity={[0, -50, 0]} /> 
             </div>
 
             {/* FOOTER SECTION */}
