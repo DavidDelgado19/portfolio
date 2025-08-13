@@ -31,8 +31,8 @@ export default function Navbar({ header = true, extraBgColor = true } : { header
                         icon: 'fa-house',
                     },
                     {
-                        name: 'Me',
-                        path: '/me',
+                        name: 'Myself',
+                        path: '/myself',
                         icon: 'fa-user',
                     },
                     {
@@ -65,7 +65,7 @@ export default function Navbar({ header = true, extraBgColor = true } : { header
             >
                 <div className="flex items-center gap-3">
                     <i className="fa-solid fa-comment" />
-                    Let's chat
+                    Let's chat!
                 </div>
             </button>
         </nav>

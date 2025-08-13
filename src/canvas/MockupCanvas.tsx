@@ -19,10 +19,10 @@ const modelsInfo = {
     },
     mobile: {
         gltfPath: './models/Demo_Smartphone.glb',
-        mesh: 'Glass',
+        mesh: 'Glass_Glass_0',
         scale: 2.25,
         position: [0, 0, 0],
-        rotation: [0, 0, 0],
+        rotation: [0, -Math.PI / 3, 0],
         minAzimuthAngle: Math.PI / 4,
         maxAzimuthAngle: 3 * Math.PI / 4,
         minPolarAngle: Math.PI / 4,
@@ -81,6 +81,15 @@ function MockupModel({ videoPath, device } : MockupProps) {
     const videoRef = useRef<HTMLVideoElement>(null)
 
     useEffect(() => {
+        if(device !== 'mobile') return
+        scene.traverse((obj) => {
+            if (obj instanceof THREE.Mesh) {
+            console.log(`Mesh: ${obj.name}`, obj.material);
+            }
+        });
+    }, [scene]);
+
+    useEffect(() => {
         const screenMesh = scene.getObjectByName(modelsInfo[device].mesh)
         if(!screenMesh) {
             console.warn('Screen mesh not found in the model')
@@ -99,10 +108,19 @@ function MockupModel({ videoPath, device } : MockupProps) {
         video.play().catch(console.error)
 
         const videoTexture = new THREE.VideoTexture(video);
-        videoTexture.flipY = false
+        videoTexture.flipY = device === 'mobile'; // Inverte o Y para mobile
         videoTexture.minFilter = THREE.LinearFilter;
         videoTexture.magFilter = THREE.LinearFilter;
         videoTexture.format = THREE.RGBAFormat;
+
+        if (device === 'mobile') {
+            // Roda a textura 90º (sentido horário)
+            videoTexture.rotation = Math.PI / 2;
+            videoTexture.center.set(0.5, 0.5); // roda em torno do centro
+            // Ajusta repeat/offset se necessário para encaixar
+            videoTexture.repeat.set(1, 1);
+            videoTexture.offset.set(0, 0);
+        }
 
         (screenMesh as THREE.Mesh).material = new THREE.MeshBasicMaterial({
             map: videoTexture,

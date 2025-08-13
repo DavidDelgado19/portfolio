@@ -10,7 +10,7 @@ import GradientText from "../ui/components/GradientText"
 import MagicBento from "../ui/components/MagicBento"
 import ScrollTopButton from "../ui/components/ScrollTopButton"
 
-export default function Me() {
+export default function Myself() {
 
     const stackCanvasRef = useRef<HTMLDivElement>(null)
     const flashlightCanvasRef = useRef<HTMLDivElement>(null)
@@ -19,14 +19,16 @@ export default function Me() {
     const textRef = useRef<HTMLDivElement>(null)
     const paragraphRef = useRef<HTMLParagraphElement>(null)
     const cardWrapperRef = useRef<HTMLDivElement>(null)
+    const quoteRef = useRef<HTMLQuoteElement>(null)
 
-    const isStackCanvasInView = useInView(stackCanvasRef, { once: true }) // Optimization
-    const isFlashlightCanvasInView = useInView(flashlightCanvasRef, { once: true }) // Optimization
+    const isStackCanvasInView = useInView(stackCanvasRef, { once: false }) // Optimization
+    const isFlashlightCanvasInView = useInView(flashlightCanvasRef, { once: false }) // Optimization
     const isTitleInView = useInView(titleRef, { once: true })
     const isSubtitleInView = useInView(subtitleRef, { once: true })
     const isTextInView = useInView(textRef, { once: true })
     const isParagraphInView = useInView(paragraphRef, { once: true })
     const isCardWrapperInView = useInView(cardWrapperRef, { once: true })
+    const isQuoteInView = useInView(quoteRef, { once: true })
 
     return (
         <main className='relative'>
@@ -79,8 +81,12 @@ export default function Me() {
                             transition={{ duration: 0.8, ease: 'easeOut', delay: 1.4 }}
                             className="px-6 py-2 rounded-[100px] bg-gradient-to-br from-blue-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20"
                         >
-                            <button className='text-md font-normal text-soft-white cursor-pointer'>
+                            <button 
+                                onClick={() => titleRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                                className='flex items-center gap-2 text-md font-normal text-soft-white cursor-pointer'
+                            >
                                 Take a look
+                                <i className="fa-solid fa-arrow-down fa-sm" />
                             </button>
                         </motion.div>
                     </div>
@@ -231,7 +237,6 @@ export default function Me() {
             <section className='relative w-full py-32'>
                 <div className="mx-auto responsive-width">
                     <motion.h2 
-                        ref={titleRef}
                         initial={{ opacity: 0, y: 100 }}
                         animate={isTitleInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -291,22 +296,32 @@ export default function Me() {
 
                     <div className='bento-grid-card bento-grid-projects bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
                         <ProjectTabs />
-                        <img src="/assets/images/spotlight1.png" alt="Spotlight" className='absolute right-0 top-0 h-full' />
+                        <img src="/assets/images/spotlight1.png" alt="Spotlight" className='absolute right-0 top-0 h-full -z-1' />
                     </div>
                 </MagicBento>
             </section>
 
             <section className='relative w-full pt-12'>
                 <div className="flex justify-center mx-auto responsive-width">
-                    <blockquote className="">
+                    <motion.blockquote
+                        ref={quoteRef}
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={isQuoteInView ? { opacity: 1, y: 0 } : {}}
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
+                    >
                         <i className="fa-solid fa-quote-left fa-2xl scale-200 mb-8 ml-4" />
                         <p className="text-xl text-soft-white font-light italic leading-relaxed">
                             " I write code. And sometimes it even does what I meant! "
                         </p>
-                        <div className="mt-4 text-right text-md text-pale-white font-medium">
+                        <motion.div 
+                            initial={{ opacity: 0, x: -40 }}
+                            animate={isQuoteInView ? { opacity: 1, x: 0 } : {}}
+                            transition={{ duration: 0.4, ease: 'easeOut', delay: 1.2 }}
+                            className="mt-4 text-right text-md text-pale-white font-medium"
+                        >
                             — Me
-                        </div>
-                    </blockquote>
+                        </motion.div>
+                    </motion.blockquote>
                 </div>
             </section>
 
@@ -346,7 +361,6 @@ function SkillCard({ title, description, icon, showAnimation, delay }: { title: 
                         <SplitText text={title} isHovering={isHovering} />
                     </h3>
                 </div>
-                {/*<span className="">Turning business logic into live systems.</span>*/}
                 {description instanceof Array ? (
                     description.map((paragraph, idx) =>
                         <p key={idx} className={`text-md text-soft-white font-light ${idx < description.length - 1 ? 'mb-2' : ''}`}>{paragraph}</p>

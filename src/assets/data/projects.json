@@ -7,6 +7,7 @@
             "The backend handles asynchronous DICOM processing using Django, Celery, and Redis, while the React frontend delivers real-time progress and a smooth clinical UI."
         ],
         "image": "/assets/images/calcivision/homepage.png",
+        "url": "/projects?slide=CalciVision",
         "technologies": [
             { "name": "Python", "icon": "/assets/icons/python.svg" },
             { "name": "Django", "icon": "/assets/icons/django.svg" },
@@ -26,6 +27,7 @@
             "The web app is built with WordPress and integrates with the OpenAI API  to generate tailored travel plans."
         ],
         "image": "/assets/images/nomada/landing-page.png",
+        "url": "/projects?slide=Nomada",
         "technologies": [
             { "name": "WordPress", "icon": "/assets/icons/wordpress.png" },
             { "name": "JavaScript", "icon": "/assets/icons/javascript.png" },
@@ -40,13 +42,27 @@
             "This project involved creating a website for a general services company, focusing on user-friendly design and functionality. The site includes the company showcase, service listings, contact forms, etc.",
             "Built with Astro, the website features a modern, responsive design and integrates with various APIs for enhanced functionality."
         ],
-        "image": "/assets/images/general-services/landing-page.png",
+        "image": "/assets/images/general-services-website.png",
         "technologies": [
             { "name": "Astro", "icon": "/assets/icons/astro.svg" },
             { "name": "JavaScript", "icon": "/assets/icons/javascript.png" },
             { "name": "HTML", "icon": "/assets/icons/html.png" },
             { "name": "Tailwind CSS", "icon": "/assets/icons/tailwindcss.svg" },
             { "name": "Netlify CMS", "icon": "/assets/icons/netlify.png" }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Arcadia 🕹️",
+        "description": [
+            "Arcadia is a Flutter and Dart web app inspired by the Google Play Store, designed entirely by me with a focus on clean aesthetics, responsiveness, and smooth interaction.", 
+            "It features client-side interactivity like simple authentication, game ratings, comment sessions, filtering, and an integrated dark mode."
+        ],
+        "image": "/assets/images/arcadia/screenshot.png",
+        "url": "/projects?slide=Arcadia",
+        "technologies": [
+            { "name": "Flutter", "icon": "/assets/icons/flutter.png" },
+            { "name": "Dart", "icon": "/assets/icons/dart.png" }
         ]
     }
 ]

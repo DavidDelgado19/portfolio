@@ -37,11 +37,13 @@ export default function Contact() {
             import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
         ).then(
             () => {
-                alert("Message sent!");
-                setSubmitting(false);
-                setSubmitted(true);
-                setMessage('');
-                formRef.current?.reset();
+                const audio = new Audio('/assets/sounds/notification.mp3')
+                audio.play()
+
+                setSubmitting(false)
+                setSubmitted(true)
+                setMessage('')
+                formRef.current?.reset()
             },
             (error) => alert("Error: " + error.text)
         )

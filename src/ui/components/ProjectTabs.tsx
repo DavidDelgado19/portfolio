@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import projects from '../../assets/data/projects.json'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Pagination, Autoplay, Navigation } from 'swiper/modules'
@@ -13,6 +14,8 @@ export default function ProjectTabs() {
     const [swiperProgress, setSwiperProgress] = useState<number>(0)
     const [autoplay, setAutoplay] = useState<boolean>(true)
     const [hasStarted, setHasStarted] = useState<boolean>(false)
+
+    const navigate = useNavigate()
 
     useEffect(() => {
         if(!swiperRef.current || hasStarted) return
@@ -36,10 +39,10 @@ export default function ProjectTabs() {
                 <h2 className="text-soft-white text-3xl font-bold">Project Highlights</h2>
                 <div className='flex space-x-6'>
                     <div className='space-x-2'>
-                        <button className="swiper-button-prev inline-flex items-center justify-center size-12 rounded-full border-2 border-white/20 shadow-md text-white hover:bg-gradient-to-br hover:from-blue-500/70 hover:to-purple-600/70 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/60 cursor-pointer" aria-label="Next project">
+                        <button className="swiper-button-prev inline-flex items-center justify-center size-12 rounded-full border-2 border-white/20 shadow-md text-white hover:bg-gradient-to-br hover:from-blue-500/70 hover:to-purple-600/70 hover:scale-105 transition-all duration-200 focus:outline-none cursor-pointer" aria-label="Next project">
                             <i className="fa-solid fa-angle-left fa-xl" />
                         </button>
-                        <button className="swiper-button-next inline-flex items-center justify-center size-12 rounded-full border-2 border-white/20 shadow-md text-white hover:bg-gradient-to-br hover:from-blue-500/70 hover:to-purple-600/70 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/60 cursor-pointer" aria-label="Next project">
+                        <button className="swiper-button-next inline-flex items-center justify-center size-12 rounded-full border-2 border-white/20 shadow-md text-white hover:bg-gradient-to-br hover:from-blue-500/70 hover:to-purple-600/70 hover:scale-105 transition-all duration-200 focus:outline-none cursor-pointer" aria-label="Next project">
                             <i className="fa-solid fa-angle-right fa-xl" />
                         </button>
                     </div>
@@ -124,9 +127,14 @@ export default function ProjectTabs() {
                                             </div>
                                         ))}
                                     </div>
-                                    <button className='px-6 py-2 rounded-full bg-gradient-to-br from-blue-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20 text-sm font-normal text-soft-white cursor-pointer'>
-                                        View Project →
-                                    </button>
+                                    {project.url && (
+                                        <button 
+                                            onClick={() => navigate(project.url)}
+                                            className='px-6 py-2 rounded-full bg-gradient-to-br from-blue-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20 text-sm font-normal text-soft-white cursor-pointer'
+                                        >
+                                            View Project →
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </SwiperSlide>

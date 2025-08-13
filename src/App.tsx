@@ -1,8 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
-import Me from "./pages/Me";
+import Myself from "./pages/Myself";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import NotFound404 from "./pages/404";
 
 export default function App() {
 
@@ -10,9 +11,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<Home />} />
-        <Route path='me' element={<Me />} />
+        <Route path='/myself' element={<Myself />} />
         <Route path='/projects' element={<Projects />} />
         <Route path='/contact' element={<Contact />} />
+        <Route path='*' element={<NotFound404 />} />
       </Routes>
     </BrowserRouter>
   );

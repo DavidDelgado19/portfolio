@@ -21,8 +21,8 @@ import { MeshLineGeometry, MeshLineMaterial } from "meshline";
 import * as THREE from "three";
 
 // replace with your own imports, see the usage snippet for details
-import cardGLB from "../../assets/Card1.glb";
-import lanyard from "../../assets/lanyard2.png";
+import cardGLB from "../../assets/Card.glb";
+import lanyard from "../../assets/lanyard.png";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
