@@ -36,6 +36,7 @@
   --animate-wave: wave 2s linear infinite;
   --animate-rubberband: rubberband 800ms alternate ease-out;
   --animate-up-and-down: up-and-down 1.2s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
 
   @keyframes scale-pulse {
     0% {
@@ -131,6 +132,20 @@
       transform: translateY(3px)
     }
   }
+  @keyframes float {
+    0% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(4px);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
 }
 
 @layer utilities {
@@ -185,7 +200,7 @@
     inset: 0;
     pointer-events: none;
     border-radius: 10px;
-    z-index: 10;
+    z-index: 8;
     background: none;
     transition: background 0.3s;
   }
@@ -226,7 +241,7 @@
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     pointer-events: none;
-    z-index: 10;
+    z-index: 8;
   }
 
   .bento-grid-card.bento-glow::before {
@@ -249,7 +264,7 @@
     pointer-events: none;
     position: absolute;
     inset: 0;
-    z-index: 10;
+    z-index: 8;
     background: radial-gradient(
       circle at var(--x, 50%) var(--y, 50%),
       rgba(59, 130, 246, 0.25) 0%,

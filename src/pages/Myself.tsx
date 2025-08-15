@@ -20,6 +20,7 @@ export default function Myself() {
     const paragraphRef = useRef<HTMLParagraphElement>(null)
     const cardWrapperRef = useRef<HTMLDivElement>(null)
     const quoteRef = useRef<HTMLQuoteElement>(null)
+    const bentoCardRef = useRef<HTMLDivElement>(null)
 
     const isStackCanvasInView = useInView(stackCanvasRef, { once: false }) // Optimization
     const isFlashlightCanvasInView = useInView(flashlightCanvasRef, { once: false }) // Optimization
@@ -288,10 +289,27 @@ export default function Myself() {
                         </div>
                     </div>
 
-                    <div className='bento-grid-canvas bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 rounded-lg w-full h-full overflow-hidden'>
-                        <div ref={flashlightCanvasRef} className='relative w-full h-full'>
-                            {isFlashlightCanvasInView && <FlashlightCanvas />}
+                    <div 
+                      ref={bentoCardRef} 
+                      className='bento-grid-card bento-grid-canvas bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 rounded-lg w-full h-full overflow-visible relative' 
+                      style={{ overflow: 'visible' }}
+                    >
+                      <div 
+                        className="absolute z-9 pointer-events-none"
+                        style={{
+                          top: '-100px',
+                          left: '-100px',
+                          width: 'calc(100% + 200px)', 
+                          height: 'calc(100% + 200px)'
+                        }}
+                      >
+                        <div 
+                          ref={flashlightCanvasRef} 
+                          className='relative w-full h-full pointer-events-auto'
+                        >
+                          {isFlashlightCanvasInView && <FlashlightCanvas cardRef={bentoCardRef} />}
                         </div>
+                      </div>
                     </div>
 
                     <div className='bento-grid-card bento-grid-projects bento-grid-card w-full h-full bg-[#2b2d357c] shadow-xs shadow-[#3b82f6]/20 backdrop-blur-md p-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1'>
