@@ -9,6 +9,7 @@ import Footer from "../ui/components/Footer"
 import GradientText from "../ui/components/GradientText"
 import MagicBento from "../ui/components/MagicBento"
 import ScrollTopButton from "../ui/components/ScrollTopButton"
+import { Link } from "react-router-dom"
 
 export default function Myself() {
 
@@ -38,7 +39,7 @@ export default function Myself() {
 
             {/* HERO SECTION */}
             <section className='relative pt-24 flex justify-center h-screen w-full'>
-                <div className='grid lg:grid-cols-[7fr_5fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width'>
+                <div className='grid lg:grid-cols-[7fr_6fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width'>
                     <div className='flex flex-col items-start'>
                         <motion.div 
                             initial={{ opacity: 0, y: 40 }}
@@ -267,12 +268,12 @@ export default function Myself() {
                             <div className='flex flex-col space-y-2'>
                                 <h3 className='text-soft-white text-xl font-bold'>Where && When</h3>
                                 <p className='text-pale-white text-md font-normal'>I'm based in Portugal (GMT+1), but good ideas don’t follow a schedule.</p>
-                                <button className='flex justify-center items-center gap-3 w-full mt-auto p-[6px] text-md rounded-4xl bg-gradient-to-br from-blue-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20'>
+                                <Link to='/contact' className='flex justify-center items-center gap-3 w-full mt-auto p-[6px] text-md rounded-4xl bg-gradient-to-br from-blue-500/50 to-purple-600/50 backdrop-blur-md shadow-inner shadow-black/20 border-2 border-white/20 cursor-pointer'>
                                     <span className='relative size-2 bg-green-500 rounded-full'>
                                         <div className='absolute top-1/2 left-1/2 -translate-1/2 size-3 bg-green-500 rounded-full animate-custom-ping' />
                                     </span>
                                     Reach me
-                                </button>
+                                </Link>
                             </div>
                         </div>
                     </div>

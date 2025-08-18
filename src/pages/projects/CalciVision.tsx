@@ -1,4 +1,4 @@
-import { motion } from "motion/react"
+import { motion, scale } from "motion/react"
 import MockupCanvas from "../../canvas/MockupCanvas"
 import { Timeline, TimelineStep } from "../../ui/components/Timeline"
 import timelineData from "../../assets/data/timeline.json"
@@ -7,7 +7,7 @@ import ChromaGrid from "../../ui/components/ChromaGrid"
 import { useInView } from "motion/react"
 import LetterStack from "../../ui/components/LetterStack"
 
-function Slide({ contentRef } : { contentRef: React.RefObject<HTMLDivElement|null> }) {
+function Slide({ contentRef, isActive } : { contentRef: React.RefObject<HTMLDivElement|null>, isActive: boolean }) {
 
     return (
         <section className="relative pt-24 grid place-items-center h-screen w-full">
@@ -49,16 +49,20 @@ function Slide({ contentRef } : { contentRef: React.RefObject<HTMLDivElement|nul
                     </div>
                 </div>
                 <div data-swiper-parallax="-500" data-swiper-parallax-duration="1800">
-                    <Mockup />
+                    <Mockup isActive={isActive} />
                 </div>
             </div>
 
             {/* BACKGROUND VIDEO */}
-            <video
-                className="absolute top-0 left-0 w-full h-full object-cover -z-2"
-                src="/assets/videos/abstract_plexus_tech_background.mp4"
-                autoPlay loop muted
-            />
+            {isActive && (
+                <div className="absolute inset-0 opacity-90 -z-1">
+                    <video
+                        className="absolute top-0 left-0 w-full h-full object-cover -z-2"
+                        src="/assets/videos/abstract_plexus_tech_background.mp4"
+                        autoPlay loop muted
+                    />
+                </div>
+            )}
         </section>
     )
 }
@@ -212,12 +216,13 @@ function Content() {
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={isTechStackInView ? { opacity: 1, scale: 1 } : {}}
                                 transition={{ duration: 0.5 }}
-                                className="w-4/5 z-4"
+                                className="group w-4/5 z-4"
                             >
                                 <motion.img
                                     src="/assets/images/calcivision/low-poly-heart.png"
                                     alt="Low Poly Heart"
-                                    className="w-full h-auto object-contain"
+                                    className="w-full h-auto object-contain transition-transform duration-400 ease-in-out group-hover:scale-110 active:scale-120"
+                                    onClick={() => (new Audio("/assets/sounds/heartbeat.mp3")).play()}
                                     animate={{ y: [-8, 8] }}
                                     transition={{
                                         repeat: Infinity,
@@ -442,17 +447,17 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     )
 }
 
-function Mockup() {
+function Mockup({ isActive } : { isActive: boolean }) {
     const [showModel, setShowModel] = useState(false);
   
     // Atrasar a montagem do modelo
     useEffect(() => {
         const timer = setTimeout(() => {
-            setShowModel(true);
+            setShowModel(isActive);
         }, 100); // 100ms de delay
         
         return () => clearTimeout(timer);
-    }, []);
+    }, [isActive]);
 
     return (
         <div className="size-125">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import MockupCanvas from "../../canvas/MockupCanvas"
 
-function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null> }) {
+function Slide({ contentRef, isActive }: { contentRef: React.RefObject<HTMLDivElement|null>, isActive: boolean }) {
 
     return (
         <section className="relative pt-24 grid place-items-center h-screen w-full">
@@ -40,19 +40,21 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                     </div>
                 </div>
                 <div data-swiper-parallax="-500" data-swiper-parallax-duration="1800">
-                    <Mockup />
+                    <Mockup isActive={isActive} />
                 </div>
             </div>
 
             {/* BACKGROUND IMAGE */}
-            <div className="absolute inset-0 w-full h-full -z-1">
-                <img 
-                    src="/assets/images/arcadia/gaming-background.jpg" 
-                    alt="Gaming Background" 
-                    className="object-cover w-full h-full"
-                />
-                <div className="absolute inset-0 bg-black/30 z-10" />
-            </div>
+            {isActive && (
+                <div className="absolute inset-0 w-full h-full -z-1">
+                    <img 
+                        src="/assets/images/arcadia/gaming-background.jpg" 
+                        alt="Gaming Background" 
+                        className="object-cover w-full h-full"
+                    />
+                    <div className="absolute inset-0 bg-black/30 z-10" />
+                </div>
+            )}
         </section>
     )
 }
@@ -105,13 +107,13 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     return (
         <div className="flex flex-col items-start">
             <div className="relative flex items-center gap-4 mb-6">
-                <div className="grid place-items-center size-8 bg-gradient-to-br from-red-500/50 to-purple-600/50 rounded-full border-2 border-soft-white/20">
+                <div className="grid place-items-center size-8 bg-gradient-to-br from-blue-500/50 to-purple-600/50 rounded-full border-2 border-soft-white/20">
                     <i className={`${icon} fa-solid fa-sm text-soft-white`} />
                 </div>
                 <img 
-                    src="/assets/images/calcivision/heartbeat-pulse.svg" 
-                    alt="Heartbeat Pulse"
-                    className="mask-fade-ltr absolute left-6 top-1/2 -translate-y-1/2 aspect-auto w-60 -z-3"
+                    src="/assets/images/arcadia/dash-trail.png" 
+                    alt="Dash trail"
+                    className="mask-fade-ltr absolute left-8 top-1/2 -translate-y-1/2 h-1 w-auto -z-3"
                 />
                 <h2 className="text-lg font-semibold text-soft-white">{subtitle}</h2>
             </div>
@@ -120,17 +122,17 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     )
 }
 
-function Mockup() {
+function Mockup({ isActive } : { isActive: boolean }) {
     const [showModel, setShowModel] = useState(false);
   
     // Atrasar a montagem do modelo
     useEffect(() => {
         const timer = setTimeout(() => {
-            setShowModel(true);
+            setShowModel(isActive);
         }, 100); // 100ms de delay
         
         return () => clearTimeout(timer);
-    }, []);
+    }, [isActive]);
 
     return (
         <div className="size-125">

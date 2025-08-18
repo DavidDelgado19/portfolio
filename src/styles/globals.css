@@ -376,3 +376,7 @@ body {
   mix-blend-mode: screen;
   pointer-events: none;
 }
+
+.interpolate-intrinsic-size {
+  interpolate-size: allow-keywords;
+}

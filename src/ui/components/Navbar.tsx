@@ -16,6 +16,10 @@ export default function Navbar({ header = true, extraBgColor = true } : { header
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [location.pathname])
+
     const nav = (
         <nav className='relative responsive-width flex justify-between h-full m-auto py-4'>
             <div className='h-full aspect-square rounded-full bg-gradient-to-br from-gray-600/50 to-gray-800/50 shadow-md shadow-white/20 overflow-hidden'>

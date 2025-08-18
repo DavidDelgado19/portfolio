@@ -1,9 +1,10 @@
 import MockupCanvas from "../../canvas/MockupCanvas"
 import { useEffect, useRef, useState } from "react"
 import ChromaGrid from "../../ui/components/ChromaGrid"
-import { useInView } from "motion/react"
+import { motion, useAnimationFrame, useInView, useMotionValue, useTransform } from "motion/react"
+import { useScroll } from "framer-motion";
 
-function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null> }) {
+function Slide({ contentRef, isActive }: { contentRef: React.RefObject<HTMLDivElement|null>, isActive: boolean }) {
     return (
         <section className="relative pt-24 grid place-items-center h-screen w-full">
             <div className="grid lg:grid-cols-[7fr_5fr] lg:grid-rows-1 grid-cols-1 grid-rows-[auto_auto] items-center gap-x-32 responsive-width-projects">
@@ -31,18 +32,20 @@ function Slide({ contentRef }: { contentRef: React.RefObject<HTMLDivElement|null
                     </button>
                 </div>
                 <div data-swiper-parallax="-500" data-swiper-parallax-duration="1800">
-                    <Mockup />
+                    <Mockup isActive={isActive} />
                 </div>
             </div>
 
             {/* BACKGROUND VIDEO */}
-            <div className="absolute inset-0 bg-black opacity-90 -z-1">
-                <video
-                    className="absolute top-0 left-0 w-full h-full object-cover -z-2"
-                    src="/assets/videos/nature_forest_background.mp4"
-                    autoPlay loop muted
-                />
-            </div> 
+            {isActive && (
+                <div className="absolute inset-0 opacity-90 -z-1">
+                    <video
+                        className="absolute top-0 left-0 w-full h-full object-cover -z-2"
+                        src="/assets/videos/nature_forest_background.mp4"
+                        autoPlay loop muted
+                    />
+                </div>
+            )}
         </section>
     )
 }
@@ -106,24 +109,31 @@ function Content() {
                     </div>
                     <div className="grid grid-cols-2 grid-rows-1 items-start gap-12 min-h-80">
                         {/* COMPASS */}
-                        <div className="relative grid place-items-center size-14 bg-soft-white/20 rounded-full">
-                            
-                            {/* Contorno branco usando drop-shadow */}
-                            <img
-                                src="/assets/icons/wordpress.png"
-                                alt="WordPress Contorno"
-                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-12 z-0"
-                                style={{
-                                    filter: "brightness(0) invert(1) drop-shadow(0 0 2px white)",
-                                    opacity: 1,
-                                }}
+                        <div className="relative w-full h-full">
+                            <img 
+                                src="/assets/images/nomada/compass-back.png" 
+                                alt="Compass back layer"
+                                className="absolute inset-0 w-full h-full object-contain z-1" 
+                                style={{ filter: "brightness(80%)" }}
                             />
-                            {/* Imagem principal */}
-                            <img
-                                src="/assets/icons/wordpress.png"
-                                alt="WordPress"
-                                className="relative size-10 z-10"
+                            <img 
+                                src="/assets/images/nomada/compass-front.png" 
+                                alt="Compass front layer"
+                                className="absolute inset-0 translate-x-8 translate-y-14 size-[90%] object-contain z-3" 
                             />
+                            <img 
+                                src="/assets/images/nomada/wavy-ring.png" 
+                                alt="Wavy ring"
+                                className="absolute inset-0 translate-y-8 size-[100%] object-contain opacity-20 z-0" 
+                            />
+
+                            <div className="absolute top-38 left-50 size-54 z-2">
+                                <OrbitingIcon iconSrc="/assets/icons/wordpress.png" iconAlt="Wordpress" offset={0} />
+                                <OrbitingIcon iconSrc="/assets/icons/html.png" iconAlt="HTML5" offset={Math.PI * 2 / 5} />
+                                <OrbitingIcon iconSrc="/assets/icons/javascript.png" iconAlt="Javascript" offset={Math.PI * 4 / 5} />
+                                <OrbitingIcon iconSrc="/assets/icons/google-cloud.png" iconAlt="Google Cloud" offset={Math.PI * 6 / 5} />
+                                <OrbitingIcon iconSrc="/assets/icons/openai.png" iconAlt="Open AI" offset={Math.PI * 8 / 5} />
+                            </div>
                         </div>
 
                         {/* CHROMA GRID */}
@@ -166,6 +176,48 @@ function Content() {
     )
 }
 
+function OrbitingIcon({ iconSrc, iconAlt, offset } : { iconSrc: string, iconAlt: string, offset: number }) {
+    const iconSize = 32;
+    const containerSize = 216; // .size-54 = 216px
+    const center = containerSize / 2;
+    const radius = center - iconSize / 2 + 2; // margem de 2px
+
+    // 1. Motion value para o scroll Y
+    const scrollY = useMotionValue(0);
+
+    // 2. Atualiza scrollY sempre que fazes scroll
+    useEffect(() => {
+        const handleScroll = () => scrollY.set(window.scrollY);
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, [scrollY]);
+
+    // 3. Transforma o scroll em ângulo (ajusta o fator para mais/menos rotação)
+    const angle = useTransform(scrollY, y => y * 0.25);
+
+    // 4. Calcula x/y reativos ao ângulo
+    const x = useTransform(angle, a => center + radius * Math.cos(a * Math.PI / 180 + offset) - iconSize / 2);
+    const y = useTransform(angle, a => center + radius * Math.sin(a * Math.PI / 180 + offset) - iconSize / 2);
+
+    return (
+        <motion.div
+            className="absolute bg-soft-white/20 rounded-full p-[6px]"
+            style={{
+                left: x,
+                top: y,
+                width: iconSize,
+                height: iconSize,
+            }}
+        >
+            <img
+                src={iconSrc}
+                alt={iconAlt}
+                className="w-full h-full"
+            />
+        </motion.div>
+    );
+}
+
 function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: string, icon: string }) {
 
     return (
@@ -186,17 +238,17 @@ function SectionTitle({ title, subtitle, icon }: { title: string, subtitle: stri
     )
 }
 
-function Mockup() {
+function Mockup({ isActive } : { isActive: boolean }) {
     const [showModel, setShowModel] = useState(false);
   
     // Atrasar a montagem do modelo
     useEffect(() => {
         const timer = setTimeout(() => {
-            setShowModel(true);
+            setShowModel(isActive);
         }, 100); // 100ms de delay
         
         return () => clearTimeout(timer);
-    }, []);
+    }, [isActive]);
 
     return (
         <div className="size-125">

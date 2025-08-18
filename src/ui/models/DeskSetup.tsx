@@ -1,5 +1,4 @@
-import { useFrame } from "@react-three/fiber"
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import * as THREE from "three"
 import Floor from "./Floor"
 import Desk from "./Desk"
@@ -15,30 +14,12 @@ import Lamp from "./Lamp"
 import FlowerPot from "./FlowerPot"
 import Mug from "./Mug"
 
-export default function DeskSetup({ autoRotate }: { autoRotate: boolean }) {
+export default function DeskSetup() {
     
     const groupRef = useRef<THREE.Group>(null)
-    const [direction, setDirection] = useState(1)
-    
-    /*useFrame(() => {
-        if(!groupRef.current || !autoRotate) return
-    
-        const maxRotation = -1 * Math.PI / 6
-        const minRotation = -5 * Math.PI / 6 
-
-        console.log(groupRef.current.rotation.y, minRotation, maxRotation)
-    
-        groupRef.current.rotation.y += 0.001 * direction
-    
-        if(groupRef.current.rotation.y > maxRotation) {
-            setDirection(-1)
-        } else if(groupRef.current.rotation.y < minRotation) {
-            setDirection(1)
-        }
-    })*/
     
     return (
-        <group ref={groupRef}>
+        <group ref={groupRef} rotation={[0, -3*Math.PI / 4, 0]}>
             <Floor position={[0, -0.8, 2.5]} scale={5} />
             <Desk position={[-0.3, -0.3, 0]} scale={1.5} />
             <Chair position={[0.6, -0.25, 0.2]} scale={1.8} rotation={[0, -Math.PI / 2, 0]} />

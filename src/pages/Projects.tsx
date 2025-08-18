@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import Footer from "../ui/components/Footer";
 import Navbar from "../ui/components/Navbar";
 import CalciVision from "./projects/CalciVision";
@@ -15,6 +15,7 @@ interface ProjectComponentModule {
     (): null;
     Slide: (props: {
         contentRef: React.RefObject<HTMLDivElement | null>;
+        isActive: boolean;
         mainColor?: string;
     }) => React.ReactNode;
     Content: (props: {
@@ -22,8 +23,7 @@ interface ProjectComponentModule {
         textGradientClass?: string;
     }) => React.ReactNode;
     Mockup: (props: {
-        swiperTranslate: number;
-        transitionDuration: number;
+        isActive: boolean;
     }) => React.ReactNode;
 }
 
@@ -145,6 +145,7 @@ export default function Projects() {
                             <ProjectObj.component.Slide 
                                 contentRef={contentRef} 
                                 mainColor={ProjectObj.mainColor}
+                                isActive={activeProject === idx}
                             />
                         </SwiperSlide>
                     ))}
@@ -164,7 +165,6 @@ export default function Projects() {
             {/* NAVIGATION BUTTONS */}
             <motion.button 
                 className={`absolute left-0 top-[calc(6rem+(100%-6rem)/2)] -translate-y-1/2 size-15 bg-${projects[activeProject].mainColor} grid place-items-center rounded-full cursor-pointer z-1`}
-                /*onClick={() => setActiveProject(prev => (prev - 1 + 3) % 3)}*/
                 initial={{ opacity: 0.8, scale: 1 }}
                 whileHover={{ scale: 1.2, opacity: 1 }}
                 animate={{ 
@@ -182,7 +182,6 @@ export default function Projects() {
             </motion.button>
             <motion.button 
                 className={`absolute right-0 top-[calc(6rem+(100%-6rem)/2)] -translate-y-1/2 size-15 bg-${projects[activeProject].mainColor} grid place-items-center rounded-full cursor-pointer z-1`}
-                /*onClick={() => setActiveProject(prev => (prev + 1 + 3) % 3)}*/
                 initial={{ opacity: 0.8, scale: 1 }}
                 whileHover={{ scale: 1.2, opacity: 1 }}
                 animate={{ 
@@ -219,7 +218,7 @@ export default function Projects() {
                     activeProject={activeProject}
                     projects={projects} 
                 />
-                <div className="grow-[8] relative h-full">
+                <div className="relative w-full h-full bg-black">
                     <div className="absolute inset-0 z-3 h-full grid place-items-center">
                         <div className="relative w-fit rounded-full px-4 py-2 border-2 border-soft-white/20 overflow-hidden">
                             <div className="absolute inset-0 backdrop-blur-lg z-0 rounded-full" />
@@ -231,7 +230,7 @@ export default function Projects() {
                         src={projects[activeProject].image}
                         alt={projects[activeProject].name}
                         className="object-cover object-right w-full h-full"
-                        style={{ maskImage: "linear-gradient(to right, transparent 5%, white 50%, transparent 95%)" }}
+                        style={{ maskImage: "linear-gradient(to right, transparent 0%, white 50%, transparent 100%)" }}
                     />
                     <div className="absolute inset-0 bg-black/40 z-2 transition-colors" />
                 </div>
@@ -264,23 +263,53 @@ function ProjectsNavigationButton({
     activeProject: number, 
     projects: Project[] 
 }) {
-    const next = direction === 'next'
-    const project = next ? projects[(activeProject + 1) % projects.length] : projects[(activeProject - 1 + projects.length) % projects.length]
-    const enabled = Boolean(project)
-    const projectIndex = projects.findIndex(p => p.name === project?.name)
+    const next = direction === 'next';
+    const isFirst = activeProject === 0;
+    const isLast = activeProject === projects.length - 1;
+
+    let project: Project | undefined;
+    let projectIndex: number;
+    let enabled: boolean;
+
+    if (next) {
+        enabled = !isLast;
+        project = enabled ? projects[activeProject + 1] : undefined;
+        projectIndex = enabled ? activeProject + 1 : activeProject;
+    } else {
+        enabled = !isFirst;
+        project = enabled ? projects[activeProject - 1] : undefined;
+        projectIndex = enabled ? activeProject - 1 : activeProject;
+    }
+
+    interface CustomCSSProperies extends CSSProperties {
+        "--hover-color": string
+    }
 
     return (
         <button
-            className="group grow-[2] relative px-8 py-4 cursor-pointer transition-all hover:grow-[3]"
+            className="group relative max-w-90 w-full px-8 py-4 bg-black cursor-pointer"
+            style={{ cursor: enabled ? 'pointer' : 'auto' }}
             aria-label={next ? "Next Project" : "Previous Project"}
             onClick={() => {
                 if(!enabled) return
-                swiperInstance.current?.slideTo(projectIndex)
+                swiperInstance.current?.slideTo(projectIndex, 0)
                 window.scrollTo({ top: 0 })
+            }}
+            onMouseEnter={(e) => {
+                if(!enabled) return
+                const overlay = e.currentTarget.querySelector('.overlay') as HTMLElement;
+                overlay.style.backgroundColor = `var(--hover-color)`;
+                overlay.style.opacity = "0.2";
+            }}
+            onMouseLeave={(e) => {
+                if(!enabled) return
+                const overlay = e.currentTarget.querySelector('.overlay') as HTMLElement;
+                overlay.style.backgroundColor = "rgba(0,0,0,0.4)";
+                overlay.style.opacity = "1";
             }}
         >
             {enabled ? (
-                <div className="absolute inset-0 w-full h-full -z-1">
+                <div className="absolute inset-0 w-full h-full z-1">
                     <img 
                         src={project?.image}
                         alt={project?.name}
@@ -288,27 +317,50 @@ function ProjectsNavigationButton({
                         style={{ maskImage: `linear-gradient(to ${next ? 'left' : 'right'}, white 0%, transparent 100%)` }}
                     />
                     <div 
-                        className={`absolute inset-0 bg-black/40 z-2 transition-colors group-hover:bg-${project.mainColor}/15`}
-                        style={{ maskImage: `linear-gradient(to ${next ? 'left' : 'right'}, white 0%, transparent 100%)` }} 
+                        className="overlay absolute inset-0 bg-black/20 z-2 transition-all group-hover:bg-opacity-20"
+                        style={{ 
+                            maskImage: `linear-gradient(to ${next ? 'left' : 'right'}, white 0%, transparent 100%)`,
+                            "--hover-color": `var(--color-${project?.mainColor})`,
+                            backgroundColor: "rgba(0,0,0,0.2)"
+                        } as CustomCSSProperies}
                     />
                 </div>
             ) : (
-                <div className="absolute inset-0 w-full h-full -z-1 bg-gradient-to-br from-gray-600 to-gray-700" />
+                <div className="absolute inset-0 w-full h-full z-1">
+                    <div className="absolute inset-0 w-full h-full z-2 bg-black/50" />
+                    <img 
+                        src="/assets/images/9781485.jpg" 
+                        alt="Abstract shapes" 
+                        className="relative w-full h-full object-cover grayscale-100 z-1" 
+                        style={{ maskImage: `linear-gradient(to ${next ? 'left' : 'right'}, white 0%, transparent 100%)` }}
+                    />
+                    <div 
+                        className="overlay absolute inset-0 bg-black/60 z-3 transition-all"
+                        style={{ 
+                            maskImage: `linear-gradient(to ${next ? 'left' : 'right'}, white 0%, transparent 100%)`,
+                            backgroundColor: "rgba(0,0,0,0.6)"
+                        }} 
+                    />
+                </div>
             )}
 
-            <div className={`flex items-center justify-between gap-6 ${next ? 'flex-row' : 'flex-row-reverse'}`}>
-                <div className={`flex flex-col justify-between gap-2 w-fit transition-transform ${next ? 'group-hover:translate-x-full items-start group-hover:items-end' : 'group-hover:-translate-x-full items-end group-hover:items-start'}`}>
-                    <h4 className="text-3xl font-semibold text-soft-white">
-                        {project?.name}
-                    </h4>
-                    <span className="text-md font-normal text-gray-200">
-                        {next ? "Next Project" : "Previous Project"}
-                    </span>
+            {enabled && (
+                <div className={`relative z-3 flex items-center justify-between gap-6 ${next ? 'flex-row' : 'flex-row-reverse'}`}>
+                    <div className={`interpolate-intrinsic-size flex flex-col justify-between gap-2 w-fit transition-all group-hover:w-full ${next ? 'items-end pr-2' : 'items-start pl-2'}`}>
+                        <h4 className="text-3xl font-semibold text-soft-white">
+                            {project?.name}
+                        </h4>
+                        <div className={`flex text-md text-gray-200 w-full ${next ? 'justify-start' : 'justify-end'}`}>
+                            <div className={`interpolate-intrinsic-size w-fit group-hover:w-full transition-all ${next ? 'text-right' : 'text-left'}`}>
+                                {next ? "Next Project" : "Previous Project"}
+                            </div>
+                        </div>
+                    </div>
+                    <div className={`grid place-items-center size-10 aspect-square rounded-full bg-soft-white/15 border-2 border-soft-white/20 scale-100 group-hover:scale-110 transition-transform`}>
+                        <i className={`fa-solid ${next ? 'fa-chevron-right' : 'fa-chevron-left'} fa-lg`} />
+                    </div>
                 </div>
-                <div className={`grid place-items-center size-10 rounded-full bg-soft-white/15 border-2 border-soft-white/20 scale-100 group-hover:scale-110 transition-transform ${next ? 'group-hover:translate-x-3' : 'group-hover:-translate-x-3'}`}>
-                    <i className={`fa-solid ${next ? 'fa-chevron-right' : 'fa-chevron-left'} fa-lg`} />
-                </div>
-            </div>
+            )}
         </button>
     )
 }

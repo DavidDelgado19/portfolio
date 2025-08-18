@@ -14,10 +14,9 @@ interface Letter {
 interface LetterStackProps {
     items: Letter[];
     cardDimensions: { width: number; height: number; };
-    animationConfig?: { stiffness?: number; damping?: number; };
 }
 
-export default function LetterStack({ items, cardDimensions, animationConfig } : LetterStackProps) {
+export default function LetterStack({ items, cardDimensions } : LetterStackProps) {
 
     const [ letters, setLetters ] = useState(items)
     const dragRef = useRef<HTMLDivElement>(null)
@@ -37,7 +36,7 @@ export default function LetterStack({ items, cardDimensions, animationConfig } :
     return (
         <div 
             ref={dragRef}
-            className="relative perspective-midrange"
+            className="relative perspective-midrange z-8"
             style={{
                 width: cardDimensions.width,
                 height: cardDimensions.height,
